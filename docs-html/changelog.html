@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Score Factory - Changelog</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: #1c7a66; color: white; padding: 40px 0; margin-bottom: 40px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        nav {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #1c7a66;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background: #1c7a66;
+            color: white;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #1c7a66;
+            border-bottom: 3px solid #1c7a66;
+            padding-bottom: 10px;
+            margin: 30px 0 15px 0;
+        }
+        h3 { color: #34495e; margin: 20px 0 10px 0; }
+        h4 { color: #7f8c8d; margin: 15px 0 8px 0; font-size: 1em; font-weight: 600; }
+        .version-badge {
+            display: inline-block;
+            background: #1c7a66;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.85em;
+        }
+        .status-ready {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-beta {
+            background: #fff3cd;
+            color: #856404;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background: #1c7a66;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        a {
+            color: #1c7a66;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+        a:hover { text-decoration: underline; }
+        .feature-list {
+            background: #f0f7f5;
+            padding: 15px;
+            border-left: 4px solid #1c7a66;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .feature-list li {
+            margin: 8px 0;
+        }
+        ul, ol { margin-left: 20px; margin: 10px 0; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📋 Changelog</h1>
+        <p>Release Notes and Product Roadmap</p>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <a href="references.html">References</a>
+            <a href="theory.html">Theory</a>
+            <a href="user-guide.html">User Guide</a>
+            <a href="scoring-model.html">Scoring Model</a>
+            <a href="governance.html">Governance</a>
+            <a href="changelog.html" class="active">Changelog</a>
+        </nav>
+        
+        <section>
+            <h2>Version 1.0</h2>
+            <div class="version-badge">v1.0</div>
+            <div class="status-badge status-ready">Production Ready</div>
+            <p style="margin-top: 15px;"><strong>Release Date:</strong> April 15, 2026</p>
+            
+            <h3>Overview</h3>
+            <p>Initial production release of Matrix Score Factory. Complete feature-set for hierarchical policy scoring with full audit trail, snapshot versioning, and governance support.</p>
+            
+            <h3>✅ Core Features (10 Categories)</h3>
+            <div class="feature-list">
+                <ol>
+                    <li><strong>Scale Management</strong> — Create, edit, delete ordinal scales; reorder values</li>
+                    <li><strong>Primary Metrics</strong> — Define input metrics bound to scales</li>
+                    <li><strong>Calculated Metrics</strong> — Hierarchical composition via pairwise lookup matrices</li>
+                    <li><strong>Matrix Editor</strong> — Interactive cell-editing with automatic value cycling</li>
+                    <li><strong>Simulation Engine</strong> — Exhaustive combinatorial evaluation; distribution analysis</li>
+                    <li><strong>Calculation Tab</strong> — Manual what-if evaluation; bulk scenario import/export</li>
+                    <li><strong>Versioning System</strong> — Per-metric edit history with before/after tracking</li>
+                    <li><strong>Snapshots</strong> — Point-in-time captures; restoration; audit trails</li>
+                    <li><strong>Import/Export</strong> — .json configuration backup; .csv data import</li>
+                    <li><strong>Single-File Architecture</strong> — Standalone HTML+CSS+JavaScript; no backend required</li>
+                </ol>
+            </div>
+            
+            <h3>📚 Documentation (7 Markdown + HTML versions)</h3>
+            <ul>
+                <li><strong>README.md</strong> — Project overview, quick-start guide, use cases</li>
+                <li><strong>THEORY.md</strong> — Mathematical foundations, hierarchical composition</li>
+                <li><strong>USER_GUIDE.md</strong> — Complete UI reference and workflows</li>
+                <li><strong>SCORING_MODEL.md</strong> — Worked example with 4 real scenarios</li>
+                <li><strong>GOVERNANCE.md</strong> — Versioning, audit, compliance practices</li>
+                <li><strong>REFERENCES.md</strong> — Academic citations (Burkov et al.)</li>
+                <li><strong>CHANGELOG.md</strong> — This file; release notes and roadmap</li>
+            </ul>
+            
+            <h3>🌐 Browser Support</h3>
+            <table>
+                <tr>
+                    <th>Browser</th>
+                    <th>Minimum Version</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Chrome / Chromium</td>
+                    <td>90+</td>
+                    <td>✓ Full Support</td>
+                </tr>
+                <tr>
+                    <td>Firefox</td>
+                    <td>88+</td>
+                    <td>✓ Full Support</td>
+                </tr>
+                <tr>
+                    <td>Safari (macOS / iOS)</td>
+                    <td>14+</td>
+                    <td>✓ Full Support</td>
+                </tr>
+                <tr>
+                    <td>Edge</td>
+                    <td>90+</td>
+                    <td>✓ Full Support (Chromium-based)</td>
+                </tr>
+                <tr>
+                    <td>Internet Explorer</td>
+                    <td>N/A</td>
+                    <td>✗ Not Supported</td>
+                </tr>
+            </table>
+            
+            <h3>⚠️ Known Limitations</h3>
+            <ul>
+                <li><strong>Single-File Static:</strong> No backend persistence. All data stored in browser localStorage or exported .json files.</li>
+                <li><strong>No Backend Authentication:</strong> Data security/access control depends on OS/browser permissions.</li>
+                <li><strong>No Multi-User Collaboration:</strong> If multiple users edit simultaneously, last-write-wins (no conflict resolution).</li>
+                <li><strong>No Cell Comments:</strong> Cannot attach notes to specific matrix cells; use external documentation.</li>
+                <li><strong>No Formula Support:</strong> All decisions are discrete lookup tables; no algebraic formulas.</li>
+                <li><strong>No Data Persistence API:</strong> Closing browser without export loses data (unless localStorage is enabled).</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Roadmap: Future Enhancements (v1.1 – v2.0)</h2>
+            
+            <h3>Phase 1: Backend & Persistence (v1.1 — Estimated Q3 2026)</h3>
+            <ul>
+                <li><strong>Backend API:</strong> Node.js / Python REST API for configuration storage and retrieval</li>
+                <li><strong>Database:</strong> PostgreSQL for audit trail durability</li>
+                <li><strong>Data Sync:</strong> Automatic sync between browser and server; offline mode support</li>
+                <li><strong>Impact:</strong> Multi-device access; centralized audit logging</li>
+            </ul>
+            
+            <h3>Phase 2: Authentication & Access Control (v1.2 — Q3 2026)</h3>
+            <ul>
+                <li><strong>User Login:</strong> Support login via LDAP / OAuth2 / SAML</li>
+                <li><strong>Role-Based Access:</strong> Viewer (read-only), Editor (create/edit), Admin (release/approve)</li>
+                <li><strong>Change Approval Workflow:</strong> Require approval before matrix edits apply</li>
+                <li><strong>Impact:</strong> Compliance-ready; audit track shows which user made each change</li>
+            </ul>
+            
+            <h3>Phase 3: Collaboration Features (v1.3 — Q4 2026)</h3>
+            <ul>
+                <li><strong>Real-Time Co-Editing:</strong> Multiple users edit same config simultaneously (OT/CRDTs)</li>
+                <li><strong>Comments on Cells:</strong> Attach rationale/decisions to specific matrix cells</li>
+                <li><strong>Inline Discussions:</strong> Threaded comments for policy review and debate</li>
+                <li><strong>Impact:</strong> Distributed teams can govern policies collaboratively</li>
+            </ul>
+            
+            <h3>Phase 4: Advanced Visualization (v1.4 — Q4 2026)</h3>
+            <ul>
+                <li><strong>Dependency Graph:</strong> Visual diagram showing how metrics compose (DAG visualization)</li>
+                <li><strong>Heatmap View:</strong> Color-coded matrices showing decision density / policy hotspots</li>
+                <li><strong>Distribution Charts:</strong> Interactive charts for simulation results (box plots, histograms)</li>
+                <li><strong>Sensitivity Analysis:</strong> Which input dimension has largest impact on output?</li>
+                <li><strong>Impact:</strong> Stakeholders can visually understand policy logic and trade-offs</li>
+            </ul>
+            
+            <h3>Phase 5: Data Integration (v2.0 — Q1 2027)</h3>
+            <ul>
+                <li><strong>CSV Import via API:</strong> Batch evaluate 1000s of scenarios with one upload</li>
+                <li><strong>Database Connectors:</strong> Pull evaluation data directly from Salesforce, Jira, SAP, etc.</li>
+                <li><strong>Webhook Triggers:</strong> Auto-evaluate new records when events occur (e.g., new project created)</li>
+                <li><strong>REST API:</strong> Third-party apps can call scoring without UI</li>
+                <li><strong>Impact:</strong> Matrix Score Factory becomes embedded decision service across enterprise</li>
+            </ul>
+            
+            <h3>Phase 6: Formula Support &amp; Templates (v2.1 — Q1 2027)</h3>
+            <ul>
+                <li><strong>Simple Formula Cells:</strong> Support algebraic expressions in calculated metrics (e.g., <code>min(A, B)</code>, <code>A + B</code>)</li>
+                <li><strong>Pre-Built Templates:</strong> Common matrices (risk assessment, resource allocation, prioritization)</li>
+                <li><strong>Import/Export Templates:</strong> Share scoring policies across organizations</li>
+                <li><strong>Impact:</strong> Faster setup for common use cases; flexibility for domain-specific needs</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Release Strategy</h2>
+            
+            <h3>Versioning Scheme</h3>
+            <p>Matrix Score Factory uses <strong>Semantic Versioning</strong>:</p>
+            <ul>
+                <li><strong>MAJOR</strong> — Breaking changes (e.g., database schema change, output format change)</li>
+                <li><strong>MINOR</strong> — New features, backward-compatible (e.g., new UI tab, new export format)</li>
+                <li><strong>PATCH</strong> — Bug fixes, security updates (e.g., fix matrix cell display, fix localStorage bug)</li>
+            </ul>
+            <p style="margin-top: 10px;"><strong>Example:</strong> <code>v1.2.3</code> = Major version 1, minor version 2, patch version 3</p>
+            
+            <h3>Release Cadence</h3>
+            <ul>
+                <li><strong>Security patches:</strong> Within 48 hours of discovery (if critical)</li>
+                <li><strong>Minor releases:</strong> Quarterly (Q1, Q2, Q3, Q4)</li>
+                <li><strong>Major releases:</strong> Annual or as needed</li>
+            </ul>
+            
+            <h3>Long-Term Support (LTS)</h3>
+            <ul>
+                <li><strong>v1.0.x:</strong> Supported for 2 years (through April 2028); security patches only after v1.1 release</li>
+                <li><strong>v2.0:</strong> New LTS track; supported for 3 years</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Breaking Changes Policy</h2>
+            <p>When major version increments occur (v1 → v2):</p>
+            <ul>
+                <li>6-month deprecation notice provided</li>
+                <li>Migration guide published with worked examples</li>
+                <li>Old version supported in parallel for 1 month post-release</li>
+                <li>Breaking changes only occur for:
+                    <ul>
+                        <li>Core algorithm changes (e.g., switch from lookup tables to formulas)</li>
+                        <li>Data format changes (e.g., .json structure redesign)</li>
+                        <li>Removal of major features (e.g., snapshot system deprecated, replaced with git-native versioning)</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Support & Feedback</h2>
+            
+            <h3>Reporting Issues</h3>
+            <p>Bug reports and feature requests welcome:</p>
+            <ul>
+                <li><strong>GitHub Issues:</strong> Open issue on [project repository]</li>
+                <li><strong>Email:</strong> support@[domain]</li>
+                <li><strong>Response SLA:</strong> Acknowledged within 2 business days</li>
+            </ul>
+            
+            <h3>Community</h3>
+            <ul>
+                <li><strong>Documentation Wiki:</strong> Shared by users; deployment guides, field examples</li>
+                <li><strong>Discussion Forum:</strong> [Link to forum] — Ask questions, share best practices</li>
+            </ul>
+        </section>
+        
+        <footer>
+            <p><strong>Matrix Score Factory</strong> — Changelog<br>
+            Version 1.0 | Last Updated: April 15, 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

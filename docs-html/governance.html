@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Score Factory - Governance</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: #1c7a66; color: white; padding: 40px 0; margin-bottom: 40px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        nav {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #1c7a66;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background: #1c7a66;
+            color: white;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #1c7a66;
+            border-bottom: 3px solid #1c7a66;
+            padding-bottom: 10px;
+            margin: 30px 0 15px 0;
+        }
+        h3 { color: #34495e; margin: 20px 0 10px 0; }
+        h4 { color: #7f8c8d; margin: 15px 0 8px 0; font-size: 1em; font-weight: 600; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background: #1c7a66;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        a {
+            color: #1c7a66;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+        a:hover { text-decoration: underline; }
+        .checklist {
+            background: #f0f7f5;
+            padding: 15px;
+            border-left: 4px solid #1c7a66;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .checklist label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .checklist input {
+            margin-right: 8px;
+        }
+        .workflow {
+            background: #fef8f0;
+            padding: 20px;
+            border-left: 4px solid #e67e22;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        ul, ol { margin-left: 20px; margin: 10px 0; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚙️ Governance</h1>
+        <p>Versioning, Audit, and Compliance Practices</p>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <a href="references.html">References</a>
+            <a href="theory.html">Theory</a>
+            <a href="user-guide.html">User Guide</a>
+            <a href="scoring-model.html">Scoring Model</a>
+            <a href="governance.html" class="active">Governance</a>
+            <a href="changelog.html">Changelog</a>
+        </nav>
+        
+        <section>
+            <h2>Overview</h2>
+            <p>This document covers the governance practices for maintaining a <strong>trustworthy, auditable, and compliant scoring system</strong>. Topics include versioning, change tracking, validation, and production deployment.</p>
+        </section>
+        
+        <section>
+            <h2>Snapshots: Versioning Your Scoring Policy</h2>
+            
+            <h3>What is a Snapshot?</h3>
+            <p>A snapshot is a complete point-in-time capture of your scoring configuration:</p>
+            <ul>
+                <li>All scales and their value definitions</li>
+                <li>All primary and calculated metrics</li>
+                <li>All matrix definitions (policy logic)</li>
+                <li>Complete version history up to that point</li>
+            </ul>
+            
+            <h3>When to Create a Snapshot</h3>
+            <ul>
+                <li><strong>Before policy changes:</strong> Before editing any matrix, create a snapshot in case you want to revert</li>
+                <li><strong>After approval cycles:</strong> After a steering committee approves a new scoring policy, snapshot it</li>
+                <li><strong>At release milestones:</strong> Version 1.0, Version 1.1, etc. (align with release cadence)</li>
+                <li><strong>Before production deployment:</strong> Final snapshot as audit record of what was released</li>
+            </ul>
+            
+            <h3>Managing Snapshots</h3>
+            <table>
+                <tr>
+                    <th>Action</th>
+                    <th>UI Path</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>Create Snapshot</td>
+                    <td>Left Sidebar → [+ Snapshot] → Enter label + optional note</td>
+                    <td>Auto-timestamped; include version number and reason</td>
+                </tr>
+                <tr>
+                    <td>View History</td>
+                    <td>Left Sidebar → Snapshot History panel</td>
+                    <td>Lists all snapshots with creation date and creator (if tracked)</td>
+                </tr>
+                <tr>
+                    <td>Restore Snapshot</td>
+                    <td>Right-click snapshot → [Restore]</td>
+                    <td>Reverts all metrics/matrices to snapshot state; creates audit log entry</td>
+                </tr>
+                <tr>
+                    <td>Delete Snapshot</td>
+                    <td>Right-click snapshot → [Delete]</td>
+                    <td>⚠️ Irreversible; only delete if snapshot is erroneous</td>
+                </tr>
+                <tr>
+                    <td>Export Snapshot</td>
+                    <td>Right-click snapshot → [Export JSON]</td>
+                    <td>Download .json for external archival (git, S3, document repository)</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section>
+            <h2>Change Tracking: Building Your Audit Trail</h2>
+            
+            <h3>What is Tracked</h3>
+            <p><strong>Every edit creates a versioning record:</strong></p>
+            <ul>
+                <li><strong>Timestamp:</strong> ISO 8601 date/time of change</li>
+                <li><strong>Metric Name:</strong> Which metric was affected</li>
+                <li><strong>Cell Location:</strong> For matrices, the exact row/column that changed</li>
+                <li><strong>Before/After Values:</strong> Previous value → new value</li>
+                <li><strong>User (optional):</strong> Creator name if user context is available</li>
+            </ul>
+            
+            <h3>Viewing Change History</h3>
+            <p>For any calculated metric, click <strong>[History]</strong> tab to see:</p>
+            <table>
+                <tr>
+                    <th>Change #</th>
+                    <th>Timestamp</th>
+                    <th>Cell / Field</th>
+                    <th>Before</th>
+                    <th>After</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>2026-04-01 10:15</td>
+                    <td>M1[A=1, B=2]</td>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>[Revert] [View]</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>2026-04-02 14:30</td>
+                    <td>M1[A=3, B=3]</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>[Revert] [View]</td>
+                </tr>
+            </table>
+            
+            <h3>Exporting Audit Log</h3>
+            <p>Export your full change history as .csv for external audit/compliance tools:</p>
+            <ul>
+                <li>Go to <strong>Sidebar → [Export Audit Log]</strong></li>
+                <li>Format: timestamp, metric, field, before, after, user (if available)</li>
+                <li>Archive in compliance repository or git version control</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Validation &amp; Verification</h2>
+            
+            <h3>System Validation Checks</h3>
+            <p>The system automatically validates and warns about:</p>
+            
+            <h4>Scale Consistency</h4>
+            <p>⚠️ <strong>Warning:</strong> "Metric 'Infrastructure' references deleted scale 'infra5'"</p>
+            <p>→ Delete the orphaned metric or reassign scale</p>
+            
+            <h4>Cycle Detection</h4>
+            <p>⚠️ <strong>Error:</strong> "Cannot create Metric C: circular dependency (A → B → C → A)"</p>
+            <p>→ Calculated metrics must form a DAG (directed acyclic graph); no loops</p>
+            
+            <h4>Unused Metrics</h4>
+            <p>ℹ️ <strong>Info:</strong> "Metric 'Old Priority' is not used by any calculated metric"</p>
+            <p>→ Safe to delete, or might be retained as archive metric</p>
+            
+            <h3>Manual Verification Checklist</h3>
+            <div class="checklist">
+                <label><input type="checkbox"> All primary metrics have assigned scales (no null references)</label>
+                <label><input type="checkbox"> All calculated metrics have 2 inputs specified</label>
+                <label><input type="checkbox"> All matrix cells are filled (no blank cells)</label>
+                <label><input type="checkbox"> Matrix values respect scale ranges (e.g., no "5" if output is 1–3)</label>
+                <label><input type="checkbox"> No calculated metric is used as input to itself (cycle-free)</label>
+                <label><input type="checkbox"> Scale values are distinct (no duplicate names within a scale)</label>
+                <label><input type="checkbox"> Matrix logic passes stakeholder review (semantics make sense)</label>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Audit Workflows</h2>
+            
+            <h3>Workflow 1: Policy Change Request (PCP)</h3>
+            <div class="workflow">
+                <strong>Scenario:</strong> Team requests matrix M1 be updated to be more conservative<br><br>
+                
+                <strong>Step 1 — Request Phase</strong>
+                <ul>
+                    <li>Requester documents justification (why change? impact analysis)</li>
+                    <li>Creates detailed matrix patch (before/after values by cell)</li>
+                </ul>
+                
+                <strong>Step 2 — Preparation Phase</strong>
+                <ul>
+                    <li>Admin creates <strong>snapshot "M1_v1_original"</strong></li>
+                    <li>Admin applies proposed changes to test copy</li>
+                </ul>
+                
+                <strong>Step 3 — Simulation Phase</strong>
+                <ul>
+                    <li>Run simulation on test copy; compare distribution vs. baseline</li>
+                    <li>Document: "44% low risk → 30% low risk" (impact quantified)</li>
+                </ul>
+                
+                <strong>Step 4 — Approval Phase</strong>
+                <ul>
+                    <li>Steering committee reviews patch + simulation results</li>
+                    <li>Approves or requests revisions</li>
+                </ul>
+                
+                <strong>Step 5 — Implementation Phase</strong>
+                <ul>
+                    <li>Apply approved changes to production config</li>
+                    <li>Create snapshot <strong>"M1_v2_approved_20260415"</strong></li>
+                    <li>Archive simulation results + approval notes in policy repository</li>
+                </ul>
+                
+                <strong>Step 6 — Notification Phase</strong>
+                <ul>
+                    <li>Email stakeholders with new policy; link to snapshot and change log</li>
+                    <li>Update training materials if needed</li>
+                </ul>
+            </div>
+            
+            <h3>Workflow 2: Compliance Verification</h3>
+            <div class="workflow">
+                <strong>Scenario:</strong> Audit team needs to verify scoring system hasn't been tampered<br><br>
+                
+                <strong>Step 1 — Configuration Freeze</strong>
+                <ul>
+                    <li>Export current configuration as .json</li>
+                    <li>Export complete audit log (.csv)</li>
+                    <li>Generate SHA256 hash of both files for integrity verification</li>
+                </ul>
+                
+                <strong>Step 2 — Time-Window Analysis</strong>
+                <ul>
+                    <li>Audit log shows all changes in audit period (e.g., Q1 2026)</li>
+                    <li>Each change must have: timestamp, metric, before/after, user</li>
+                    <li>Cross-reference with snapshot history for milestone state</li>
+                </ul>
+                
+                <strong>Step 3 — Verification</strong>
+                <ul>
+                    <li>Confirm: All changes documented? ✓</li>
+                    <li>Confirm: All changes approved? (reference PCP records) ✓</li>
+                    <li>Confirm: No unauthorized edits? (check for gaps in audit log) ✓</li>
+                </ul>
+                
+                <strong>Step 4 — Sign-off</strong>
+                <ul>
+                    <li>Audit report: "System configuration integrity verified Q1 2026"</li>
+                    <li>Archive signed report + hashes for compliance file</li>
+                </ul>
+            </div>
+            
+            <h3>Workflow 3: Cross-Team Governance</h3>
+            <div class="workflow">
+                <strong>Scenario:</strong> Finance and Operations teams use same scoring system; must coordinate changes<br><br>
+                
+                <strong>Monthly Governance Meeting (30 min):</strong>
+                <ul>
+                    <li><strong>Agenda Item 1:</strong> Review open policy change requests</li>
+                    <li><strong>Agenda Item 2:</strong> Discuss simulation results for pending approvals</li>
+                    <li><strong>Agenda Item 3:</strong> Approve/reject changes by consensus</li>
+                    <li><strong>Agenda Item 4:</strong> Create approved snapshot; notify stakeholders</li>
+                </ul>
+                
+                <strong>Between meetings:</strong>
+                <ul>
+                    <li>Operational team observes scoring results; flags anomalies</li>
+                    <li>Submits improvement requests with use cases</li>
+                </ul>
+                
+                <strong>Tooling:</strong>
+                <ul>
+                    <li>Shared GitHub repo with .json snapshots, audit logs, PCP templates</li>
+                    <li>Pull requests for proposed changes → code review + approval → merge</li>
+                    <li>Tags for releases: <code>v1.0</code>, <code>v1.1</code>, etc.</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Production Readiness Checklist</h2>
+            
+            <div class="checklist">
+                <h3>Before Going Live</h3>
+                <label><input type="checkbox"> ☐ Stakeholder sign-off: All matrix logic has been reviewed and approved by subject-matter experts</label>
+                <label><input type="checkbox"> ☐ Simulation validation: Run 100+ scenarios; results align with expected decision distribution</label>
+                <label><input type="checkbox"> ☐ Edge case testing: Evaluate extreme combinations (all 1s, all 3s, mixed); behavior is sane</label>
+                <label><input type="checkbox"> ☐ Scale consistency: No orphaned or unused metrics; all scales properly named and defined</label>
+                <label><input type="checkbox"> ☐ Snapshot created: Production snapshot tagged <code>v1.0_production</code> and archived</label>
+                <label><input type="checkbox"> ☐ Audit log exported: Full change history .csv, signed, stored in compliance repository</label>
+                <label><input type="checkbox"> ☐ User training: Team trained on UI, workflows, governance processes</label>
+                <label><input type="checkbox"> ☐ Escalation path defined: Who to contact for matrix emergency changes</label>
+                <label><input type="checkbox"> ☐ Monitoring enabled: Tracking how many projects evaluated; distribution of outputs</label>
+                <label><input type="checkbox"> ☐ Documentation finalized: README, THEORY, USER_GUIDE, GOVERNANCE in place</label>
+                <label><input type="checkbox"> ☐ Disaster recovery: Backup snapshots stored in 2+ locations (git + archive)</label>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Best Practices</h2>
+            
+            <h3>Policy Versioning</h3>
+            <ul>
+                <li><strong>Semantic Versioning:</strong> Use MAJOR.MINOR.PATCH (v1.0.0 → v1.1.0 when matrix added)</li>
+                <li><strong>One snapshot per approved change:</strong> Don't batch unrelated edits</li>
+                <li><strong>Snapshot naming:</strong> Include version + date + reason: <code>v1.2_conservative_20260415</code></li>
+            </ul>
+            
+            <h3>Audit Trail Hygiene</h3>
+            <ul>
+                <li><strong>Export audit log monthly:</strong> Preserve in external storage (not dependent on app state)</li>
+                <li><strong>Link snapshots to approval records:</strong> If PCP #42 was approved, snapshot should reference "PCP-42-approved"</li>
+                <li><strong>Test snapshot restoration quarterly:</strong> Confirm you can actually restore from archive</li>
+            </ul>
+            
+            <h3>Stakeholder Communication</h3>
+            <ul>
+                <li><strong>Announce policy changes 1 week in advance:</strong> Allow time for questions</li>
+                <li><strong>Provide simulation impact summary:</strong> "Approved policy will reduce 'proceed immediately' decisions by 15%"</li>
+                <li><strong>Archive governance meeting notes:</strong> Link to GitHub PR or documentation commit</li>
+            </ul>
+            
+            <h3>Git Integration</h3>
+            <ul>
+                <li>Store snapshot .json files in git repo: <code>/config/v1.0.json</code>, <code>/config/v1.1.json</code></li>
+                <li>Store audit logs: <code>/audit/2026-01-audit.csv</code>, <code>/audit/2026-02-audit.csv</code></li>
+                <li>Tag git releases: <code>git tag v1.0 -m "Production release 2026-01-15"</code></li>
+                <li>Branch for major policy work: <code>feature/conservative-matrices</code> → review → merge</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Governance Metrics to Track</h2>
+            <p>Over time, monitor these KPIs to understand your scoring system's stability and decision impact:</p>
+            <ul>
+                <li><strong>Policy change frequency:</strong> How often are matrices updated? (Goal: quarterly or less)</li>
+                <li><strong>Output distribution stability:</strong> Does % of "proceed" vs. "hold" decisions stay consistent? (Flag sudden shifts)</li>
+                <li><strong>Time-to-approval:</strong> Average days from policy change request to approval (Goal: &lt;2 weeks)</li>
+                <li><strong>Stakeholder consensus:</strong> Are policy decisions unanimous or contentious? (Flag disagreements)</li>
+                <li><strong>Audit findings:</strong> Issues discovered during compliance reviews (Goal: 0)</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Further Resources</h2>
+            <ul>
+                <li><a href="changelog.html">Changelog</a> — Release notes and roadmap</li>
+                <li><a href="user-guide.html">User Guide</a> — UI reference for versioning features</li>
+                <li><a href="references.html">References</a> — Academic foundation for transparent governance</li>
+            </ul>
+        </section>
+        
+        <footer>
+            <p><strong>Matrix Score Factory</strong> — Governance Documentation<br>
+            Version 1.0 | Last Updated: April 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

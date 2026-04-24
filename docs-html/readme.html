@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Score Factory - README</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: #1c7a66; color: white; padding: 40px 0; margin-bottom: 40px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        nav {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #1c7a66;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background: #1c7a66;
+            color: white;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #1c7a66;
+            border-bottom: 3px solid #1c7a66;
+            padding-bottom: 10px;
+            margin: 30px 0 15px 0;
+        }
+        h3 { color: #34495e; margin: 20px 0 10px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background: #1c7a66;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #1c7a66;
+        }
+        a {
+            color: #1c7a66;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+        a:hover { text-decoration: underline; }
+        .feature-box {
+            background: #f0f7f5;
+            padding: 15px;
+            border-left: 4px solid #1c7a66;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        ul, ol { margin-left: 20px; margin: 10px 0; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Matrix Score Factory</h1>
+        <p>Policy-Driven Hierarchical Scoring System</p>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <a href="readme.html" class="active">README</a>
+            <a href="theory.html">Theory</a>
+            <a href="user-guide.html">User Guide</a>
+            <a href="scoring-model.html">Scoring Model</a>
+            <a href="governance.html">Governance</a>
+            <a href="references.html">References</a>
+            <a href="changelog.html">Changelog</a>
+        </nav>
+        
+        <section>
+            <h2>About</h2>
+            <p><strong>Matrix Score Factory</strong> is an open-source, single-page application for building transparent, auditable, policy-driven scoring systems. It enables organizations to:</p>
+            <ul>
+                <li>Define scoring policies as explicit lookup matrices (not hidden formulas)</li>
+                <li>Compose multi-dimensional assessments hierarchically</li>
+                <li>Evaluate complex scenarios with 100% traceability</li>
+                <li>Version policies and maintain complete audit trails</li>
+                <li>Govern scoring logic across teams</li>
+            </ul>
+            
+            <p style="margin-top: 20px;"><strong>Use cases:</strong> Project readiness assessment, quality criticality, risk scoring, vendor qualification, portfolio prioritization, and any domain requiring transparent multi-dimensional decision logic.</p>
+        </section>
+        
+        <section>
+            <h2>Key Features</h2>
+            <div class="feature-box">
+                <h4>🎯 Hierarchical Composition</h4>
+                <p>Build complex scores from simple pairwise matrices. Every step is explicit and auditable.</p>
+            </div>
+            
+            <div class="feature-box">
+                <h4>📊 Policy as Data</h4>
+                <p>Define policies through interactive matrix editing. No code required. Full UI for scale management, metric definition, and matrix composition.</p>
+            </div>
+            
+            <div class="feature-box">
+                <h4>🔍 Complete Traceability</h4>
+                <p>Every decision traces back to source inputs and matrix cells. Simulation shows all combinations and their outputs. Full audit trail of policy changes.</p>
+            </div>
+            
+            <div class="feature-box">
+                <h4>📦 Versioning & Snapshots</h4>
+                <p>Capture configuration states, track per-metric changes, restore prior versions. Export configurations as .json for backup and version control.</p>
+            </div>
+            
+            <div class="feature-box">
+                <h4>⬆️ Bulk Evaluation</h4>
+                <p>Import .csv with hundreds of scenarios; calculate all outputs in seconds. Export results for external analysis.</p>
+            </div>
+            
+            <div class="feature-box">
+                <h4>📈 Simulation & Analysis</h4>
+                <p>Run exhaustive simulation to understand output distribution. Identify bottlenecks and policy hotspots.</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Quick Start</h2>
+            
+            <h3>1. Create Scales</h3>
+            <p>Define ordinal value sets that will feed your assessment. Example:</p>
+            <pre>Scale: Infrastructure Readiness
+  Value 1: Low      (Systems partial, network issues)
+  Value 2: Medium   (Core systems ready, some gaps)
+  Value 3: High     (All systems operational)</pre>
+            
+            <h3>2. Create Primary Metrics</h3>
+            <p>Define your input metrics bound to scales. Example:</p>
+            <pre>Metric: Infrastructure Readiness (uses Infrastructure Readiness scale)
+Metric: Data Readiness          (uses Data Readiness scale)
+Metric: Expertise Readiness     (uses Expertise Readiness scale)</pre>
+            
+            <h3>3. Create Calculated Metrics</h3>
+            <p>Compose metrics pairwise using lookup matrices:</p>
+            <pre>Metric: Technical Capability = Infrastructure × Data        (3×3 matrix)
+Metric: Project Readiness    = Technical Capability × Expertise  (3×3 matrix)</pre>
+            
+            <h3>4. Fill Matrix Logic</h3>
+            <p>Click cells to define policy. Which combinations map to which outputs?</p>
+            
+            <h3>5. Simulate &amp; Analyze</h3>
+            <p>Run exhaustive simulation to understand output distribution and decision impact.</p>
+            
+            <h3>6. Govern &amp; Version</h3>
+            <p>Create snapshots as policies evolve. Track all changes. Maintain audit trail.</p>
+        </section>
+        
+        <section>
+            <h2>Documentation Map</h2>
+            <table>
+                <tr>
+                    <th>Document</th>
+                    <th>Audience</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><a href="readme.html">README</a></td>
+                    <td>Everyone</td>
+                    <td>Project overview, quick-start, features</td>
+                </tr>
+                <tr>
+                    <td><a href="theory.html">THEORY</a></td>
+                    <td>Architects, Policy Designers</td>
+                    <td>Mathematical foundations and design principles</td>
+                </tr>
+                <tr>
+                    <td><a href="user-guide.html">USER_GUIDE</a></td>
+                    <td>End Users</td>
+                    <td>Complete UI reference and workflows</td>
+                </tr>
+                <tr>
+                    <td><a href="scoring-model.html">SCORING_MODEL</a></td>
+                    <td>Business Users, Analysts</td>
+                    <td>Worked example with real scenarios</td>
+                </tr>
+                <tr>
+                    <td><a href="governance.html">GOVERNANCE</a></td>
+                    <td>Administrators, Compliance Officers</td>
+                    <td>Versioning, audit, compliance practices</td>
+                </tr>
+                <tr>
+                    <td><a href="references.html">REFERENCES</a></td>
+                    <td>Researchers, Architects</td>
+                    <td>Academic citations and theory grounding</td>
+                </tr>
+                <tr>
+                    <td><a href="changelog.html">CHANGELOG</a></td>
+                    <td>Everyone</td>
+                    <td>Release notes and product roadmap</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section>
+            <h2>Repository Structure</h2>
+            <pre>matrix-score-factory/
+  ├── matrix-score-factory.html      (Main application)
+  ├── matrix-score-factory.json      (Sample configuration)
+  ├── docs/
+  │   ├── README.md
+  │   ├── THEORY.md
+  │   ├── USER_GUIDE.md
+  │   ├── SCORING_MODEL.md
+  │   ├── GOVERNANCE.md
+  │   ├── REFERENCES.md
+  │   └── CHANGELOG.md
+  ├── docs-html/
+  │   ├── index.html               (This navigation hub)
+  │   ├── readme.html
+  │   ├── theory.html
+  │   ├── user-guide.html
+  │   ├── scoring-model.html
+  │   ├── governance.html
+  │   ├── references.html
+  │   └── changelog.html
+  ├── LICENSE                       (MIT or Apache 2.0)
+  ├── CONTRIBUTING.md               (Contribution guidelines)
+  └── .gitignore                    (Standard patterns)</pre>
+        </section>
+        
+        <section>
+            <h2>System Requirements</h2>
+            <ul>
+                <li><strong>Browser:</strong> Chrome 90+, Firefox 88+, Safari 14+, Edge 90+</li>
+                <li><strong>JavaScript:</strong> ES2015+ (all modern browsers)</li>
+                <li><strong>Storage:</strong> localStorage for session persistence (optional)</li>
+                <li><strong>Internet:</strong> None required (fully offline-capable)</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Use Cases</h2>
+            <ul>
+                <li><strong>Project Portfolio Management:</strong> Assess project readiness (infrastructure, data, expertise) to prioritize execution</li>
+                <li><strong>Quality Management:</strong> Score defect criticality (severity × frequency → recovery) to prioritize fixes</li>
+                <li><strong>Vendor Management:</strong> Evaluate vendor capabilities (cost, reliability, support, expertise) for qualification</li>
+                <li><strong>Risk Assessment:</strong> Model risk scoring across multiple dimensions with hierarchical aggregation</li>
+                <li><strong>Capacity Planning:</strong> Assess team readiness for new initiatives based on skill gaps, experience, and project complexity</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Academic Foundation</h2>
+            <p>This project is grounded in mechanism design theory and organizational control methodology:</p>
+            <ul>
+                <li><strong>Burkov, V.N., et al.</strong> <em>Introduction to Theory of Control in Organizations.</em> Taylor & Francis, 2013.</li>
+                <li><strong>Burkov, V., et al.</strong> <em>Mechanism Design & Management: Mathematical Methods for Smart Organizations.</em> Nova Science, 2013.</li>
+            </ul>
+            <p style="margin-top: 15px;">See <a href="references.html">References</a> for detailed citations and relevance annotations.</p>
+        </section>
+        
+        <section>
+            <h2>Getting Help</h2>
+            <ul>
+                <li><strong>Documentation:</strong> Start with <a href="user-guide.html">User Guide</a> for UI reference</li>
+                <li><strong>Worked Example:</strong> See <a href="scoring-model.html">Scoring Model</a> for detailed 3-dimension assessment with real scenarios</li>
+                <li><strong>Governance:</strong> Check <a href="governance.html">Governance</a> for versioning, audit, and compliance practices</li>
+                <li><strong>Issues:</strong> Report bugs or request features via GitHub Issues</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>License</h2>
+            <p>Matrix Score Factory is released under the <strong>MIT License</strong> or <strong>Apache License 2.0</strong> (your choice). See LICENSE file for full text.</p>
+        </section>
+        
+        <footer>
+            <p><strong>Matrix Score Factory</strong> v1.0 — Production Ready<br>
+            Hierarchical Policy-Driven Scoring System | April 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

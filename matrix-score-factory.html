@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrix Score Factory</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+    :root {
+      --bg: #e9efe9;
+      --bg-2: #f7f2e8;
+      --panel: #ffffff;
+      --ink: #1a2f2d;
+      --ink-soft: #4c6763;
+      --line: #c9d6d3;
+      --accent: #1c7a66;
+      --accent-2: #245a83;
+      --sand: #efd8b5;
+      --danger: #b83b3b;
+      --ok: #2d7a50;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, #f9fcf7 0%, transparent 38%),
+        radial-gradient(circle at 88% 8%, #f7efe0 0%, transparent 38%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1620px;
+      margin: 16px auto;
+      padding: 0 12px 20px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+    }
+
+    .sidebar {
+      background: linear-gradient(165deg, #19424e 0%, #295f58 60%, #4f6a3d 100%);
+      color: #f3f7ef;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 14px 28px rgba(17, 51, 64, 0.25);
+      position: sticky;
+      top: 12px;
+      align-self: start;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+
+    .sidebar-intro {
+      margin-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 10px;
+    }
+
+    .sidebar-intro h2 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 16px;
+      line-height: 1.25;
+      color: #f1f7ee;
+    }
+
+    .sidebar-intro p {
+      margin: 8px 0 0;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #dbe7d5;
+    }
+
+    .sidebar-intro .toolbar {
+      margin-top: 10px;
+    }
+
+    .sidebar-intro .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .sidebar-audit {
+      margin-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 10px;
+    }
+
+    .sidebar-audit h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #d8e7dc;
+    }
+
+    .sidebar-audit .log {
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #c5d8d2;
+      max-height: 120px;
+    }
+
+    .menu-group {
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 10px;
+    }
+
+    .menu-btn,
+    .submenu-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f2f9ef;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 600;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .submenu {
+      margin-left: 12px;
+      margin-top: 4px;
+    }
+
+    .submenu-btn {
+      font-size: 13px;
+      padding: 7px 8px;
+      margin-bottom: 5px;
+      border-style: dashed;
+    }
+
+    .menu-btn:hover,
+    .submenu-btn:hover,
+    .menu-btn.active,
+    .submenu-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(2px);
+    }
+
+    .main {
+      display: grid;
+      gap: 12px;
+      grid-auto-rows: min-content;
+    }
+
+    .hero {
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f8f8f4 0%, #fffaf1 100%);
+      border: 1px solid #d8ded5;
+      box-shadow: 0 8px 22px rgba(39, 67, 60, 0.08);
+      padding: 16px 18px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      color: #25484c;
+      letter-spacing: 0.2px;
+    }
+
+    .hero p {
+      margin: 7px 0 0;
+      color: #4b615e;
+      line-height: 1.35;
+      max-width: 980px;
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent-2);
+      font-size: 13px;
+    }
+
+    .btn.secondary {
+      background: var(--accent);
+    }
+
+    .btn.ghost {
+      background: #70889a;
+    }
+
+    .btn.light {
+      background: #f5faf8;
+      border-color: #b3cac4;
+      color: #214548;
+    }
+
+    .view {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(41, 70, 66, 0.08);
+      animation: viewIn 260ms ease;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 21px;
+      color: #24495d;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .section-sub {
+      margin: 5px 0 12px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .layout-2 {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 12px;
+    }
+
+    .layout-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      border: 1px solid #d6e3e0;
+      border-radius: var(--radius);
+      padding: 10px;
+      background: #fbfffe;
+      min-width: 0;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #274f67;
+    }
+
+    .card p {
+      margin: 0;
+      color: #526a66;
+      font-size: 13px;
+    }
+
+    .field {
+      margin-bottom: 9px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #355a5a;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #b8ccc8;
+      border-radius: 8px;
+      padding: 7px 8px;
+      background: #fbfefd;
+      color: #173337;
+      font-size: 13px;
+    }
+
+    .inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 12px;
+      padding: 6px;
+      border: 1px solid #cedad8;
+      border-radius: 9px;
+      background: #f6faf9;
+    }
+
+    .radio-row label {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: #2d5151;
+    }
+
+    .metric-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 1px solid #adc7bf;
+      background: #f4fbf8;
+      color: #19464c;
+      border-radius: 8px;
+      min-width: 36px;
+      height: 34px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn.warn {
+      border-color: #d7a9a9;
+      background: #fff3f3;
+      color: #892929;
+    }
+
+    .icon-btn.info {
+      border-color: #a9bfd7;
+      background: #f1f7ff;
+      color: #2a4f79;
+      font-size: 14px;
+    }
+
+    .action-btn {
+      min-width: 132px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      font-weight: 700;
+    }
+
+    .scale-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .scale-item {
+      border: 1px solid #d3dfdc;
+      border-radius: 10px;
+      padding: 8px;
+      background: #fbfefb;
+      cursor: pointer;
+      transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    }
+
+    .scale-item:hover {
+      border-color: #9cbfb7;
+      background: #f6fcfa;
+    }
+
+    .scale-item.active {
+      border-color: #3a8478;
+      background: #eff8f4;
+      box-shadow: inset 0 0 0 1px #9dd0c5;
+    }
+
+    .catalog-item-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .catalog-badge {
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid #c7d8d4;
+      background: #f0f7f4;
+      color: #35565c;
+      text-transform: uppercase;
+    }
+
+    .tab-btn-active {
+      background: var(--accent-2) !important;
+      color: #fff !important;
+    }
+
+    .scale-item strong {
+      color: #234e66;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid #c8d7d3;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      background: #f2f8f5;
+      color: #1e464a;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #5f7774;
+      line-height: 1.3;
+    }
+
+    .graph-root {
+      border: 1px solid #cfded9;
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, #f8fcfa 0%, #fdfefe 100%);
+      padding: 10px;
+      overflow: auto;
+      max-width: 100%;
+    }
+
+    .layers {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .layer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      align-items: flex-start;
+      border: 1px dashed #d6e3df;
+      border-radius: 10px;
+      background: #fcfffd;
+      padding: 8px;
+      position: relative;
+    }
+
+    .layer + .layer::before {
+      content: "↓";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #7f9e97;
+      font-weight: 700;
+    }
+
+    .layer-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #5d7571;
+      letter-spacing: 1px;
+      margin-bottom: 1px;
+      width: 100%;
+    }
+
+    .node {
+      border: 1px solid #c6dad6;
+      border-radius: 11px;
+      background: #fff;
+      padding: 6px;
+      box-shadow: 0 4px 9px rgba(39, 65, 71, 0.06);
+      min-width: 0;
+    }
+
+    .node h4 {
+      margin: 0;
+      color: #214e67;
+      font-size: 14px;
+    }
+
+    .node small {
+      color: #607b78;
+      font-size: 11px;
+      display: block;
+      margin-top: 3px;
+      margin-bottom: 7px;
+    }
+
+    .value-tag {
+      border-radius: 999px;
+      border: 1px solid #c2d7d2;
+      background: #f0f7f5;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 4px;
+      color: #244c4f;
+    }
+
+    table.matrix {
+      border-collapse: collapse;
+      table-layout: fixed;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      border: 1px solid #ccddda;
+      text-align: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      font-size: 10px;
+    }
+
+    table.matrix th {
+      background: #edf4f2;
+      color: #345f63;
+      font-weight: 700;
+    }
+
+    table.matrix select {
+      border: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      text-align: center;
+      text-align-last: center;
+      font-size: 10px;
+      padding: 0;
+      background: #fff;
+    }
+
+    .sim-tools {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stats-block {
+      border: 1px solid #d1dfdc;
+      border-radius: 10px;
+      background: #fbfefb;
+      padding: 8px;
+    }
+
+    .stats-block h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: #2c566c;
+    }
+
+    .freq-line {
+      font-size: 12px;
+      color: #35535a;
+      margin-bottom: 4px;
+    }
+
+    .sim-table-wrap {
+      max-height: 340px;
+      overflow: auto;
+      border: 1px solid #cfddda;
+      border-radius: 10px;
+      background: #fcfffd;
+    }
+
+    table.sim {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12px;
+      min-width: 780px;
+    }
+
+    table.sim th,
+    table.sim td {
+      border: 1px solid #d7e3df;
+      padding: 5px 6px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    table.sim th {
+      position: sticky;
+      top: 0;
+      background: #edf5f2;
+      z-index: 1;
+      color: #28556b;
+    }
+
+    .calc-primary-input {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      background: #ffffff;
+      padding: 2px 4px;
+      font-size: 12px;
+      text-align: center;
+      color: #1f4448;
+    }
+
+    .calc-primary-input:focus {
+      outline: 1px solid #9ec7bb;
+      border-color: #7eb2a3;
+    }
+
+    .calc-row-index {
+      background: #f4f8f6;
+      color: #476462;
+      font-weight: 700;
+      min-width: 34px;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    table.sim th.calc-row-index {
+      z-index: 2;
+    }
+
+    .calc-note {
+      font-size: 12px;
+      color: #4d6a67;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    canvas {
+      width: 100%;
+      height: 220px;
+      border: 1px solid #d2e0dc;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .log {
+      border: 1px dashed #b8cfc9;
+      border-radius: 10px;
+      background: #f7fbf9;
+      padding: 8px;
+      font-size: 12px;
+      color: #35595d;
+      max-height: 140px;
+      overflow: auto;
+      line-height: 1.3;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 10px;
+    }
+
+    .history-list {
+      border: 1px solid #cfddda;
+      border-radius: 10px;
+      background: #fbfefc;
+      padding: 8px;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .history-row {
+      border-bottom: 1px dashed #d7e3df;
+      padding: 6px 2px;
+      font-size: 12px;
+      color: #36595d;
+      line-height: 1.3;
+    }
+
+    .history-row:last-child {
+      border-bottom: none;
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: #5f7774;
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .canvas-scroll-container {
+      border: 1px solid #e0e8e6;
+      border-radius: 8px;
+      background: #fafcfb;
+      padding: 6px;
+      max-height: 500px;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      display: block;
+      position: relative;
+    }
+
+    .canvas-scroll-container canvas {
+      display: block;
+      background: #fff;
+      width: auto;
+      height: auto;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      background: #d89b8e;
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .unlock-notice {
+      margin-top: 6px;
+      font-size: 12px;
+      padding: 6px 8px;
+      background: #fce8e1;
+      border-left: 3px solid #d89b8e;
+      color: #6d3c35;
+      border-radius: 4px;
+    }
+
+    .unlock-control {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      width: fit-content;
+    }
+
+    .unlock-control input[type="checkbox"] {
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .unlock-control label {
+      margin: 0;
+      font-size: 12px;
+      color: #5f6b6a;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1240px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .layout-2,
+      .history-grid,
+      .sim-tools,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .layers {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Matrix Score Factory</div>
+
+      <div class="menu-group">
+        <button class="menu-btn active" data-view="scales">Scales</button>
+        <button class="menu-btn" data-view="metrics" data-metric-tab="definition">Metrics</button>
+      </div>
+
+      <section class="sidebar-intro">
+        <h2>Interactive Matrix Policy Studio</h2>
+        <p>
+          Design scales, create primary input metrics and hierarchical calculated metrics via pairwise matrix composition, review the dependency graph, and run exhaustive simulation across all primary value combinations.
+        </p>
+        <div class="toolbar">
+          <button class="btn secondary" id="exportJsonBtn">Export JSON</button>
+          <button class="btn" id="importJsonBtn">Import JSON</button>
+          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </section>
+
+      <section class="sidebar-audit">
+        <h3>Activity Log</h3>
+        <div class="log" id="auditLog"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="view" id="view-scales">
+        <h2 class="section-title">Scales</h2>
+        <p class="section-sub">
+          Scales define ordinal value sets for metrics and matrix cell outputs. Customize scales to match your evaluation domain.
+        </p>
+        <div class="layout-2">
+          <div class="card">
+            <h3>Scale Catalog</h3>
+            <div class="scale-list" id="scaleCatalog"></div>
+          </div>
+          <div class="card">
+            <h3>Scale Manager</h3>
+
+            <div class="field">
+              <label for="scaleName">Scale name</label>
+              <input id="scaleName" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="scaleValues">Scale values (one per line, format: code | label)</label>
+              <textarea id="scaleValues" rows="8"></textarea>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn secondary action-btn" id="addScaleBtn">Add new scale</button>
+              <button class="btn action-btn" id="saveScaleBtn">Save scale</button>
+              <button class="btn ghost action-btn" id="deleteScaleBtn">Delete scale</button>
+            </div>
+
+            <div class="hint" id="scaleNotice"></div>
+
+            <h3 style="margin-top:12px;">Quick Facts</h3>
+            <div class="chips" id="scaleFacts"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view hidden" id="view-metrics">
+        <h2 class="section-title">Metrics</h2>
+        <p class="section-sub">
+          Select a metric from the catalog, then switch between definition and simulation tabs. The selected metric is shared
+          across both tabs.
+        </p>
+
+        <div class="layout-2">
+          <div class="card">
+            <h3>Metric Catalog</h3>
+            <div class="metric-actions action-bar">
+              <button class="icon-btn" id="createMetricBtn" title="Create metric">+</button>
+              <button class="icon-btn warn" id="deleteMetricBtn" title="Delete metric">-</button>
+              <button class="icon-btn info" id="metricInfoBtn" title="Metric info">i</button>
+            </div>
+            <div class="scale-list" id="metricCatalog"></div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:10px;">
+              <div class="action-bar" id="metricTabsBar">
+                <button class="btn action-btn" id="metricTabDefinitionBtn" data-metric-tab-btn="definition">Metric definition</button>
+                <button class="btn ghost action-btn" id="metricTabSimulationBtn" data-metric-tab-btn="simulation">Metric simulation</button>
+                <button class="btn ghost action-btn" id="metricTabCalculationBtn" data-metric-tab-btn="calculation">Calculation</button>
+              </div>
+            </div>
+
+            <div id="metricTab-definition">
+              <div class="card">
+                <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                  <h3 style="margin: 0;">Metric Editor</h3>
+                  <span id="metricLockBadge" class="lock-badge" style="display: none;">🔒 Locked</span>
+                </div>
+                <div id="unlockControlContainer" class="unlock-control" style="display: none;">
+                  <input type="checkbox" id="metricUnlockCheckbox" />
+                  <label id="metricLockLabel" for="metricUnlockCheckbox">Unlock to edit</label>
+                </div>
+
+                <div class="field">
+                  <label for="metricName">Metric name</label>
+                  <input id="metricName" type="text" />
+                </div>
+
+                <div class="field">
+                  <label for="metricScale">Scale</label>
+                  <select id="metricScale"></select>
+                </div>
+
+                <div class="field">
+                  <label>Metric type</label>
+                  <div class="radio-row">
+                    <label><input type="radio" name="metricType" value="primary" /> Primary</label>
+                    <label><input type="radio" name="metricType" value="calculated" /> Calculated</label>
+                  </div>
+                </div>
+
+                <div id="calcConfig" class="hidden">
+                  <div class="field">
+                    <label for="leftMetric">Child metric A</label>
+                    <select id="leftMetric"></select>
+                  </div>
+                  <div class="field">
+                    <label for="rightMetric">Child metric B</label>
+                    <select id="rightMetric"></select>
+                  </div>
+                </div>
+
+                <div class="inline">
+                  <button class="btn" id="saveMetricBtn">Save definition</button>
+                  <span id="metricNotice" class="section-sub" style="margin:0;"></span>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:10px;">
+                <h3>Calculation Graph</h3>
+                <div class="graph-root" id="definitionGraph"></div>
+              </div>
+
+              <div class="card" style="margin-top:10px;">
+                <h3>Matrix Versioning & Change History</h3>
+                <div class="history-grid">
+                  <div>
+                    <div class="field">
+                      <label for="matrixVersionSelect">Saved matrix versions</label>
+                      <select id="matrixVersionSelect"></select>
+                    </div>
+                    <div class="inline">
+                      <button class="btn secondary" id="createSnapshotBtn">Create snapshot</button>
+                      <button class="btn ghost" id="restoreSnapshotBtn">Restore selected</button>
+                    </div>
+                    <div class="inline" style="margin-top:8px;">
+                      <button class="btn light" id="clearMatrixHistoryBtn">Clear metric history</button>
+                    </div>
+                    <div class="muted-note" id="historyNotice"></div>
+                  </div>
+                  <div>
+                    <div class="history-list" id="matrixChangeHistory"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="metricTab-simulation" class="hidden">
+              <div class="card">
+                <h3>Simulation Controls</h3>
+                <p class="section-sub" id="simSelectedMetricLabel" style="margin-top:0;"></p>
+                <div class="inline">
+                  <button class="btn secondary" id="runSimulationBtn">Run simulation</button>
+                  <button class="btn" id="exportSimulationBtn">Export table to Excel</button>
+                </div>
+                <p class="section-sub" id="simSummary" style="margin-top:8px;"></p>
+              </div>
+
+              <div class="card" style="margin-top:10px;">
+                <h3>Visual Explanation</h3>
+                <div class="canvas-scroll-container">
+                  <canvas id="dependencyCanvas" width="820" height="220"></canvas>
+                </div>
+              </div>
+
+              <div class="stats-grid" style="margin-top:10px;">
+                <div class="stats-block">
+                  <h4>Value Frequency Statistics</h4>
+                  <div id="statsContainer"></div>
+                </div>
+                <div class="stats-block">
+                  <h4>Final Value Distribution</h4>
+                  <canvas id="distributionCanvas" width="780" height="220"></canvas>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:10px;">
+                <h3>Simulation Table</h3>
+                <div class="sim-table-wrap">
+                  <table class="sim" id="simulationTable"></table>
+                </div>
+              </div>
+            </div>
+
+            <div id="metricTab-calculation" class="hidden">
+              <div class="card">
+                <h3>Calculation Controls</h3>
+                <p class="section-sub" id="calcSelectedMetricLabel" style="margin-top:0;"></p>
+                <div class="inline" style="flex-wrap: wrap; gap: 8px;">
+                  <button class="btn secondary" id="addCalculationRowBtn">Add row</button>
+                  <button class="btn secondary" id="clearCalculationRowsBtn">Clear rows</button>
+                  <button class="btn secondary" id="importCalculationCsvBtn">Import primary metrics CSV</button>
+                  <button class="btn" id="exportCalculationBtn">Export table to Excel</button>
+                </div>
+                <p class="calc-note">
+                  Enter primary metric values in the table. Allowed values are scale IDs or labels.
+                  Calculated metrics update automatically per row. You can also paste ranges from Excel/CSV directly into primary cells.
+                </p>
+                <input type="file" id="importCalculationCsvInput" accept=".csv,text/csv" class="hidden" />
+              </div>
+
+              <div class="card" style="margin-top:10px;">
+                <h3>Calculation Table</h3>
+                <div class="sim-table-wrap">
+                  <table class="sim" id="calculationTable"></table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const defaultState = {
+      scales: [
+        {
+          id: "bool",
+          name: "Boolean",
+          values: [
+            { id: "0", label: "0 - False" },
+            { id: "1", label: "1 - True" }
+          ]
+        },
+        {
+          id: "level3",
+          name: "Level",
+          values: [
+            { id: "1", label: "1 - Low" },
+            { id: "2", label: "2 - Medium" },
+            { id: "3", label: "3 - High" }
+          ]
+        },
+        {
+          id: "risk5",
+          name: "Risk Color",
+          values: [
+            { id: "1", label: "1 - green" },
+            { id: "2", label: "2 - olive" },
+            { id: "3", label: "3 - yellow" },
+            { id: "4", label: "4 - amber" },
+            { id: "5", label: "5 - red" }
+          ]
+        },
+        {
+          id: "decision5",
+          name: "Decision Class",
+          values: [
+            { id: "1", label: "C1 - Monitor" },
+            { id: "2", label: "C2 - Plan" },
+            { id: "3", label: "C3 - Prioritize" },
+            { id: "4", label: "C4 - Escalate" },
+            { id: "5", label: "C5 - Critical" }
+          ]
+        },
+        {
+          id: "readiness3",
+          name: "Readiness Level",
+          values: [
+            { id: "1", label: "Low" },
+            { id: "2", label: "Medium" },
+            { id: "3", label: "High" }
+          ]
+        },
+        {
+          id: "infrastructure3",
+          name: "Infrastructure Readiness",
+          values: [
+            { id: "1", label: "Low - Systems partial, network issues" },
+            { id: "2", label: "Medium - Core systems ready, some gaps" },
+            { id: "3", label: "High - All systems operational" }
+          ]
+        },
+        {
+          id: "data3",
+          name: "Data Readiness",
+          values: [
+            { id: "1", label: "Low - Sources unclear, validation incomplete" },
+            { id: "2", label: "Medium - Most sources identified, partial validation" },
+            { id: "3", label: "High - All sources ready, fully validated" }
+          ]
+        },
+        {
+          id: "expertise3",
+          name: "Expertise Readiness",
+          values: [
+            { id: "1", label: "Low - Key skills missing, new team" },
+            { id: "2", label: "Medium - Some experience, learning curve expected" },
+            { id: "3", label: "High - Deep expertise, prior success" }
+          ]
+        },
+        {
+          id: "value4",
+          name: "Client Value",
+          values: [
+            { id: "1", label: "Low - Minimal stakeholder value" },
+            { id: "2", label: "Medium - Moderate strategic value" },
+            { id: "3", label: "High - Significant business impact" },
+            { id: "4", label: "Critical - Strategic priority" }
+          ]
+        },
+        {
+          id: "risk5",
+          name: "Risk Level",
+          values: [
+            { id: "1", label: "Negligible" },
+            { id: "2", label: "Low" },
+            { id: "3", label: "Medium" },
+            { id: "4", label: "High" },
+            { id: "5", label: "Critical" }
+          ]
+        }
+      ],
+      metrics: [
+        {
+          id: "infrastructure",
+          name: "Infrastructure Readiness",
+          scaleId: "infrastructure3",
+          type: "primary"
+        },
+        {
+          id: "data",
+          name: "Data Readiness",
+          scaleId: "data3",
+          type: "primary"
+        },
+        {
+          id: "expertise",
+          name: "Expertise Readiness",
+          scaleId: "expertise3",
+          type: "primary"
+        },
+        {
+          id: "technical-capability",
+          name: "Technical Capability",
+          scaleId: "readiness3",
+          type: "calculated",
+          leftId: "infrastructure",
+          rightId: "data",
+          matrix: [
+            ["1", "1", "2"],
+            ["1", "2", "2"],
+            ["2", "2", "3"]
+          ],
+          locked: false
+        },
+        {
+          id: "project-readiness",
+          name: "Project Readiness",
+          scaleId: "readiness3",
+          type: "calculated",
+          leftId: "technical-capability",
+          rightId: "expertise",
+          matrix: [
+            ["1", "1", "2"],
+            ["1", "2", "3"],
+            ["2", "3", "3"]
+          ],
+          locked: false
+        }
+      ],
+      selectedMetricId: "project-readiness"
+    };
+
+    const state = structuredClone(defaultState);
+    const ui = {
+      activeView: "scales",
+      metricTab: "definition",
+      selectedScaleId: "",
+      metricInputs: {},
+      simRows: [],
+      simColumns: [],
+      calcRows: [],
+      calcColumns: [],
+      calcTargetId: "",
+      calcPrimaryIds: [],
+      calcCalculatedIds: [],
+      metricLockOverride: {}
+    };
+
+    let versionCounter = 0;
+
+    const byId = (id) => document.getElementById(id);
+
+    function log(message) {
+      const node = byId("auditLog");
+      if (!node) return;
+      const row = document.createElement("div");
+      row.textContent = "[" + new Date().toLocaleTimeString() + "] " + message;
+      node.prepend(row);
+    }
+
+    function sanitizeId(value) {
+      return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 32);
+    }
+
+    function ensureSelectedScale() {
+      if (!state.scales.length) return;
+      if (!ui.selectedScaleId || !state.scales.some((s) => s.id === ui.selectedScaleId)) {
+        ui.selectedScaleId = state.scales[0].id;
+      }
+    }
+
+    function refreshCalculatedMatricesAfterScaleChange(reason = "scale-change") {
+      state.metrics.forEach((metric) => {
+        if (metric.type !== "calculated") return;
+        const before = JSON.stringify(metric.matrix || []);
+        resizeMatrix(metric);
+        const after = JSON.stringify(metric.matrix || []);
+        if (before !== after) {
+          createMatrixSnapshot(metric.id, reason);
+          appendMatrixChange(metric.id, "Matrix reshaped after scale update.", { reason });
+        }
+      });
+    }
+
+    function parseScaleValues(rawText) {
+      const rows = String(rawText || "")
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const values = [];
+      const seen = new Set();
+
+      rows.forEach((line) => {
+        let code = "";
+        let label = "";
+        if (line.includes("|")) {
+          const parts = line.split("|");
+          code = String(parts.shift() || "").trim();
+          label = parts.join("|").trim();
+        } else {
+          const match = line.match(/^([^\-:=]+)\s*[-:=]\s*(.+)$/);
+          if (match) {
+            code = match[1].trim();
+            label = match[2].trim();
+          } else {
+            code = line;
+            label = line;
+          }
+        }
+
+        if (!code) return;
+        if (seen.has(code)) return;
+        seen.add(code);
+        values.push({ id: code, label: label || code });
+      });
+
+      return values;
+    }
+
+    function matrixCellColor(scaleValues, valueId) {
+      if (valueId === null || valueId === undefined || valueId === "") return "#ffffff";
+      const idx = scaleValues.findIndex((v) => v.id === valueId);
+      if (idx < 0) return "#ffffff";
+      const max = Math.max(1, scaleValues.length - 1);
+      const ratio = idx / max;
+
+      if (ratio <= 0.1) return "#d8f2e1";
+      if (ratio <= 0.35) return "#e8f4d6";
+      if (ratio <= 0.6) return "#fff2b8";
+      if (ratio <= 0.85) return "#ffd6a3";
+      return "#f7b1b1";
+    }
+
+    function getScale(scaleId) {
+      return state.scales.find((s) => s.id === scaleId) || state.scales[0];
+    }
+
+    function getMetric(metricId) {
+      return state.metrics.find((m) => m.id === metricId);
+    }
+
+    function isDerivedMetric(metric) {
+      return Boolean(metric) && metric.type === "calculated";
+    }
+
+    function getMetricLabel(metricId) {
+      const metric = getMetric(metricId);
+      return metric ? metric.name : metricId;
+    }
+
+    function deepCopyMatrix(matrix) {
+      if (!Array.isArray(matrix)) return [];
+      return matrix.map((row) => row.slice());
+    }
+
+    function ensureVersionStore(metricId) {
+      if (!state.matrixVersioning) state.matrixVersioning = {};
+      if (!state.matrixVersioning[metricId]) {
+        state.matrixVersioning[metricId] = { versions: [], changes: [] };
+      }
+      return state.matrixVersioning[metricId];
+    }
+
+    function appendMatrixChange(metricId, message, meta = {}) {
+      const metric = getMetric(metricId);
+      if (!metric || metric.type !== "calculated") return;
+      const store = ensureVersionStore(metricId);
+      const entry = {
+        timestamp: new Date().toISOString(),
+        message,
+        ...meta
+      };
+      store.changes.unshift(entry);
+      if (store.changes.length > 250) {
+        store.changes.length = 250;
+      }
+      renderMatrixHistoryPanel();
+    }
+
+    function createMatrixSnapshot(metricId, reason = "manual") {
+      const metric = getMetric(metricId);
+      if (!metric || metric.type !== "calculated") return null;
+      resizeMatrix(metric);
+      const store = ensureVersionStore(metricId);
+      versionCounter += 1;
+      const snapshot = {
+        id: "v" + String(versionCounter).padStart(4, "0"),
+        createdAt: new Date().toISOString(),
+        metricName: metric.name,
+        reason,
+        matrix: deepCopyMatrix(metric.matrix)
+      };
+      store.versions.unshift(snapshot);
+      if (store.versions.length > 60) {
+        store.versions.length = 60;
+      }
+      appendMatrixChange(metricId, "Snapshot created (" + snapshot.id + ")", { reason });
+      return snapshot;
+    }
+
+    function restoreMatrixSnapshot(metricId, snapshotId) {
+      const metric = getMetric(metricId);
+      if (!metric || metric.type !== "calculated") return false;
+      const store = ensureVersionStore(metricId);
+      const snap = store.versions.find((v) => v.id === snapshotId);
+      if (!snap) return false;
+      metric.matrix = deepCopyMatrix(snap.matrix);
+      resizeMatrix(metric);
+      appendMatrixChange(metricId, "Restored snapshot " + snap.id, { reason: "restore" });
+      return true;
+    }
+
+    function bootstrapMatrixVersioning() {
+      state.matrixVersioning = {};
+      state.metrics.forEach((metric) => {
+        if (metric.type !== "calculated") return;
+        ensureVersionStore(metric.id);
+        createMatrixSnapshot(metric.id, "initial");
+      });
+    }
+
+    function renderMatrixHistoryPanel() {
+      const select = byId("matrixVersionSelect");
+      const historyList = byId("matrixChangeHistory");
+      const notice = byId("historyNotice");
+      if (!select || !historyList || !notice) return;
+
+      const metric = getMetric(state.selectedMetricId);
+      select.innerHTML = "";
+      historyList.innerHTML = "";
+
+      if (!metric || metric.type !== "calculated") {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "No versions for primary metric";
+        select.appendChild(opt);
+        notice.textContent = "Versioning is active for matrix-calculated metrics only.";
+        historyList.innerHTML = "<div class=\"history-row\">Select a calculated metric to see matrix history.</div>";
+        return;
+      }
+
+      const store = ensureVersionStore(metric.id);
+      if (!store.versions.length) {
+        createMatrixSnapshot(metric.id, "auto-baseline");
+      }
+
+      store.versions.forEach((version) => {
+        const option = document.createElement("option");
+        option.value = version.id;
+        const stamp = new Date(version.createdAt).toLocaleString();
+        option.textContent = version.id + " | " + stamp + " | " + version.reason;
+        select.appendChild(option);
+      });
+
+      notice.textContent = "Metric: " + metric.name + " | Versions: " + store.versions.length + " | Changes: " + store.changes.length;
+
+      if (!store.changes.length) {
+        historyList.innerHTML = "<div class=\"history-row\">No matrix changes recorded yet.</div>";
+      } else {
+        store.changes.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+          row.textContent = new Date(entry.timestamp).toLocaleTimeString() + " - " + entry.message;
+          historyList.appendChild(row);
+        });
+      }
+    }
+
+    function ensureMetricInputs() {
+      state.metrics.forEach((metric) => {
+        if (metric.type !== "primary") return;
+        const scale = getScale(metric.scaleId);
+        if (!scale.values.length) return;
+        if (!ui.metricInputs[metric.id] || !scale.values.some((v) => v.id === ui.metricInputs[metric.id])) {
+          ui.metricInputs[metric.id] = scale.values[0].id;
+        }
+      });
+    }
+
+    function metricByIdMap() {
+      const map = new Map();
+      state.metrics.forEach((m) => map.set(m.id, m));
+      return map;
+    }
+
+    function getDependencies(metricId, acc = new Set()) {
+      const metric = getMetric(metricId);
+      if (!metric || !isDerivedMetric(metric)) return acc;
+      [metric.leftId, metric.rightId].forEach((childId) => {
+        if (!childId || acc.has(childId)) return;
+        acc.add(childId);
+        getDependencies(childId, acc);
+      });
+      return acc;
+    }
+
+    function getReachableCalculated(metricId) {
+      const result = [];
+      const visited = new Set();
+      function walk(id) {
+        const metric = getMetric(id);
+        if (!metric || visited.has(id)) return;
+        visited.add(id);
+        if (isDerivedMetric(metric)) {
+          if (metric.leftId) walk(metric.leftId);
+          if (metric.rightId) walk(metric.rightId);
+          result.push(metric.id);
+        }
+      }
+      walk(metricId);
+      return result;
+    }
+
+    function getTopPrimaryMetrics(metricId) {
+      const deps = getDependencies(metricId);
+      const result = state.metrics.filter((m) => m.type === "primary" && deps.has(m.id));
+      if (result.length === 0) {
+        const single = getMetric(metricId);
+        if (single && single.type === "primary") return [single];
+      }
+      return result;
+    }
+
+    function buildDefaultMatrix(leftScaleId, rightScaleId, outputScaleId) {
+      const left = getScale(leftScaleId).values;
+      const right = getScale(rightScaleId).values;
+      const out = getScale(outputScaleId).values;
+      const fallback = out.length ? out[0].id : "";
+      return left.map(() => right.map(() => fallback));
+    }
+
+    function resizeMatrix(metric) {
+      if (metric.type !== "calculated") return;
+      const leftScale = getScale(getMetric(metric.leftId)?.scaleId || metric.scaleId).values;
+      const rightScale = getScale(getMetric(metric.rightId)?.scaleId || metric.scaleId).values;
+      const outScale = getScale(metric.scaleId).values;
+
+      if (!leftScale.length || !rightScale.length || !outScale.length) {
+        metric.matrix = [];
+        return;
+      }
+
+      const fallback = "";
+      const current = Array.isArray(metric.matrix) ? metric.matrix : [];
+      const next = leftScale.map((_, rowIndex) => {
+        return rightScale.map((_, colIndex) => {
+          const candidate = current[rowIndex] ? current[rowIndex][colIndex] : fallback;
+          if (candidate === null || candidate === undefined || candidate === "") return "";
+          return outScale.some((v) => v.id === candidate) ? candidate : fallback;
+        });
+      });
+
+      metric.matrix = next;
+    }
+
+    function wouldCreateCycle(metricId, leftId, rightId) {
+      if (!leftId || !rightId) return false;
+      if (leftId === metricId || rightId === metricId) return true;
+
+      const map = metricByIdMap();
+      const original = map.get(metricId);
+      if (!original) return false;
+
+      const temp = { ...original, leftId, rightId, type: "calculated" };
+      map.set(metricId, temp);
+
+      const visited = new Set();
+      const stack = new Set();
+
+      function dfs(id) {
+        if (stack.has(id)) return true;
+        if (visited.has(id)) return false;
+        visited.add(id);
+        stack.add(id);
+        const metric = map.get(id);
+        if (metric && isDerivedMetric(metric)) {
+          if (metric.leftId && dfs(metric.leftId)) return true;
+          if (metric.rightId && dfs(metric.rightId)) return true;
+        }
+        stack.delete(id);
+        return false;
+      }
+
+      return dfs(metricId);
+    }
+
+    function evalMetric(metricId, inputs, cache = {}) {
+      if (cache[metricId]) return cache[metricId];
+      const metric = getMetric(metricId);
+      if (!metric) {
+        cache[metricId] = { valueId: "", label: "N/A" };
+        return cache[metricId];
+      }
+
+      if (metric.type === "primary") {
+        const scale = getScale(metric.scaleId);
+        if (!scale.values.length) {
+          cache[metricId] = { valueId: "", label: "N/A" };
+          return cache[metricId];
+        }
+        const rawInput = inputs[metric.id] === undefined || inputs[metric.id] === null
+          ? ""
+          : String(inputs[metric.id]).trim();
+
+        if (!rawInput) {
+          cache[metricId] = { valueId: "", label: "Not set", numericValue: NaN };
+          return cache[metricId];
+        }
+
+        const valueId = scale.values.some((v) => v.id === rawInput) ? rawInput : "";
+        if (!valueId) {
+          cache[metricId] = { valueId: "", label: "Not set", numericValue: NaN };
+          return cache[metricId];
+        }
+
+        const label = scale.values.find((v) => v.id === valueId)?.label || valueId;
+        cache[metricId] = { valueId, label, numericValue: Number(valueId) };
+        return cache[metricId];
+      }
+
+      const scale = getScale(metric.scaleId);
+      if (!scale.values.length) {
+        cache[metricId] = { valueId: "", label: "N/A" };
+        return cache[metricId];
+      }
+
+      const leftMetric = getMetric(metric.leftId);
+      const rightMetric = getMetric(metric.rightId);
+      if (!leftMetric || !rightMetric) {
+        cache[metricId] = { valueId: scale.values[0].id, label: scale.values[0].label };
+        return cache[metricId];
+      }
+
+      resizeMatrix(metric);
+
+      const leftScale = getScale(leftMetric.scaleId).values;
+      const rightScale = getScale(rightMetric.scaleId).values;
+      const leftEval = evalMetric(metric.leftId, inputs, cache);
+      const rightEval = evalMetric(metric.rightId, inputs, cache);
+      const rowIndex = leftScale.findIndex((v) => v.id === leftEval.valueId);
+      const colIndex = rightScale.findIndex((v) => v.id === rightEval.valueId);
+      if (rowIndex < 0 || colIndex < 0) {
+        cache[metricId] = { valueId: "", label: "Not set", leftEval, rightEval, rowIndex, colIndex };
+        return cache[metricId];
+      }
+      const cell = metric.matrix[rowIndex] ? metric.matrix[rowIndex][colIndex] : "";
+      if (cell === null || cell === undefined || cell === "") {
+        cache[metricId] = { valueId: "", label: "Not set", leftEval, rightEval, rowIndex, colIndex };
+        return cache[metricId];
+      }
+      const valueId = scale.values.some((v) => v.id === cell) ? cell : "";
+      if (valueId === "") {
+        cache[metricId] = { valueId: "", label: "Not set", leftEval, rightEval, rowIndex, colIndex };
+        return cache[metricId];
+      }
+      const label = scale.values.find((v) => v.id === valueId)?.label || valueId;
+
+      cache[metricId] = { valueId, label, leftEval, rightEval, rowIndex, colIndex };
+      return cache[metricId];
+    }
+
+    function getDepthMap(rootId) {
+      const depthMap = new Map();
+      function walk(metricId, depth) {
+        const existing = depthMap.get(metricId);
+        if (existing === undefined || depth > existing) {
+          depthMap.set(metricId, depth);
+        }
+        const metric = getMetric(metricId);
+        if (!metric || !isDerivedMetric(metric)) return;
+        if (metric.leftId) walk(metric.leftId, depth + 1);
+        if (metric.rightId) walk(metric.rightId, depth + 1);
+      }
+      walk(rootId, 0);
+      return depthMap;
+    }
+
+    function renderScaleView() {
+      const host = byId("scaleCatalog");
+      const facts = byId("scaleFacts");
+      host.innerHTML = "";
+      facts.innerHTML = "";
+      ensureSelectedScale();
+
+      state.scales.forEach((scale) => {
+        const card = document.createElement("div");
+        card.className = "scale-item" + (scale.id === ui.selectedScaleId ? " active" : "");
+        const title = document.createElement("strong");
+        title.textContent = scale.name + " (" + scale.id + ")";
+        card.appendChild(title);
+
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        scale.values.forEach((value) => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = value.label;
+          chips.appendChild(chip);
+        });
+        card.appendChild(chips);
+        host.appendChild(card);
+
+        card.addEventListener("click", () => {
+          ui.selectedScaleId = scale.id;
+          renderScaleView();
+        });
+
+        const fact = document.createElement("span");
+        fact.className = "chip";
+        fact.textContent = scale.name + ": " + scale.values.length + " values";
+        facts.appendChild(fact);
+      });
+
+      renderScaleEditor();
+    }
+
+    function renderScaleEditor() {
+      ensureSelectedScale();
+      const nameInput = byId("scaleName");
+      const valuesInput = byId("scaleValues");
+      const notice = byId("scaleNotice");
+      if (!nameInput || !valuesInput || !notice) return;
+      const selected = state.scales.find((s) => s.id === ui.selectedScaleId);
+      if (!selected) {
+        nameInput.value = "";
+        valuesInput.value = "";
+        notice.textContent = "No scales available.";
+        return;
+      }
+
+      nameInput.value = selected.name;
+      valuesInput.value = selected.values.map((v) => v.id + " | " + v.label).join("\n");
+      notice.textContent = "Edit current scale or create a new one.";
+      notice.style.color = "var(--ink-soft)";
+    }
+
+    function addNewScale() {
+      const nameInput = byId("scaleName");
+      const valuesInput = byId("scaleValues");
+      const notice = byId("scaleNotice");
+      const name = nameInput.value.trim();
+      const values = parseScaleValues(valuesInput.value);
+
+      if (!name) {
+        notice.textContent = "Provide a scale name.";
+        notice.style.color = "var(--danger)";
+        return;
+      }
+      if (values.length < 2) {
+        notice.textContent = "Scale needs at least 2 values.";
+        notice.style.color = "var(--danger)";
+        return;
+      }
+
+      const base = sanitizeId(name) || "scale";
+      let id = base;
+      let i = 1;
+      while (state.scales.some((s) => s.id === id)) {
+        id = base + "-" + i;
+        i += 1;
+      }
+
+      state.scales.push({ id, name, values });
+      ui.selectedScaleId = id;
+      refreshCalculatedMatricesAfterScaleChange("scale-added");
+      ensureMetricInputs();
+      renderAll();
+      notice.textContent = "Scale created: " + name;
+      notice.style.color = "var(--ok)";
+      log("Scale added: " + name + " (" + id + ")");
+    }
+
+    function saveCurrentScale() {
+      ensureSelectedScale();
+      const notice = byId("scaleNotice");
+      const selected = state.scales.find((s) => s.id === ui.selectedScaleId);
+      if (!selected) return;
+
+      const name = byId("scaleName").value.trim();
+      const values = parseScaleValues(byId("scaleValues").value);
+
+      if (!name) {
+        notice.textContent = "Provide a scale name.";
+        notice.style.color = "var(--danger)";
+        return;
+      }
+      if (values.length < 2) {
+        notice.textContent = "Scale needs at least 2 values.";
+        notice.style.color = "var(--danger)";
+        return;
+      }
+
+      selected.name = name;
+      selected.values = values;
+      refreshCalculatedMatricesAfterScaleChange("scale-edited");
+      ensureMetricInputs();
+      renderAll();
+      notice.textContent = "Scale updated.";
+      notice.style.color = "var(--ok)";
+      log("Scale updated: " + selected.name + " (" + selected.id + ")");
+    }
+
+    function deleteCurrentScale() {
+      ensureSelectedScale();
+      const notice = byId("scaleNotice");
+      const selected = state.scales.find((s) => s.id === ui.selectedScaleId);
+      if (!selected) return;
+
+      const usedBy = state.metrics.filter((m) => m.scaleId === selected.id);
+      if (usedBy.length) {
+        notice.textContent = "Scale is used by metrics: " + usedBy.map((m) => m.name).join(", ");
+        notice.style.color = "var(--danger)";
+        return;
+      }
+      if (state.scales.length <= 1) {
+        notice.textContent = "At least one scale must exist.";
+        notice.style.color = "var(--danger)";
+        return;
+      }
+      if (!confirm("Delete scale \"" + selected.name + "\"?")) return;
+
+      state.scales = state.scales.filter((s) => s.id !== selected.id);
+      ui.selectedScaleId = state.scales[0].id;
+      refreshCalculatedMatricesAfterScaleChange("scale-deleted");
+      ensureMetricInputs();
+      renderAll();
+      byId("scaleNotice").textContent = "Scale deleted.";
+      byId("scaleNotice").style.color = "var(--ok)";
+      log("Scale deleted: " + selected.name + " (" + selected.id + ")");
+    }
+
+    function ensureSelectedMetric() {
+      if (!getMetric(state.selectedMetricId)) {
+        state.selectedMetricId = state.metrics[0]?.id || "";
+      }
+    }
+
+    function renderMetricCatalog() {
+      ensureSelectedMetric();
+      const host = byId("metricCatalog");
+      if (!host) return;
+      host.innerHTML = "";
+
+      state.metrics.forEach((metric) => {
+        const card = document.createElement("div");
+        card.className = "scale-item" + (metric.id === state.selectedMetricId ? " active" : "");
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "catalog-item-title";
+        const title = document.createElement("strong");
+        title.textContent = metric.name;
+        const badge = document.createElement("span");
+        badge.className = "catalog-badge";
+        badge.textContent = metric.type;
+        titleRow.appendChild(title);
+        titleRow.appendChild(badge);
+        card.appendChild(titleRow);
+
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        if (metric.type === "primary") {
+          const scaleChip = document.createElement("span");
+          scaleChip.className = "chip";
+          scaleChip.textContent = "Scale: " + getScale(metric.scaleId).name;
+          chips.appendChild(scaleChip);
+        }
+        if (metric.type === "calculated") {
+          const depChip = document.createElement("span");
+          depChip.className = "chip";
+          depChip.textContent = getMetricLabel(metric.leftId) + " x " + getMetricLabel(metric.rightId);
+          chips.appendChild(depChip);
+        }
+        card.appendChild(chips);
+
+        card.addEventListener("click", () => {
+          state.selectedMetricId = metric.id;
+          renderMetricEditor();
+          renderDefinitionGraph();
+          renderSimulationControls();
+          renderCalculationTab();
+          renderMetricCatalog();
+        });
+
+        host.appendChild(card);
+      });
+    }
+
+    function setMetricTab(tabId) {
+      ui.metricTab = tabId;
+      byId("metricTab-definition").classList.toggle("hidden", tabId !== "definition");
+      byId("metricTab-simulation").classList.toggle("hidden", tabId !== "simulation");
+      byId("metricTab-calculation").classList.toggle("hidden", tabId !== "calculation");
+      byId("metricTabDefinitionBtn").classList.toggle("tab-btn-active", tabId === "definition");
+      byId("metricTabDefinitionBtn").classList.toggle("ghost", tabId !== "definition");
+      byId("metricTabSimulationBtn").classList.toggle("tab-btn-active", tabId === "simulation");
+      byId("metricTabSimulationBtn").classList.toggle("ghost", tabId !== "simulation");
+      byId("metricTabCalculationBtn").classList.toggle("tab-btn-active", tabId === "calculation");
+      byId("metricTabCalculationBtn").classList.toggle("ghost", tabId !== "calculation");
+    }
+
+    function renderMetricEditor() {
+      ensureSelectedMetric();
+      const metric = getMetric(state.selectedMetricId);
+      if (!metric) return;
+
+      const nameInput = byId("metricName");
+      const scaleSelect = byId("metricScale");
+      const leftMetric = byId("leftMetric");
+      const rightMetric = byId("rightMetric");
+      const calcConfig = byId("calcConfig");
+      const saveButton = byId("saveMetricBtn");
+      const lockBadge = byId("metricLockBadge");
+      const unlockControl = byId("unlockControlContainer");
+      const unlockCheckbox = byId("metricUnlockCheckbox");
+      const lockLabel = byId("metricLockLabel");
+
+      nameInput.value = metric.name;
+
+      scaleSelect.innerHTML = "";
+      state.scales.forEach((scale) => {
+        const option = document.createElement("option");
+        option.value = scale.id;
+        option.textContent = scale.name + " (" + scale.values.length + ")";
+        scaleSelect.appendChild(option);
+      });
+      scaleSelect.value = metric.scaleId;
+
+      const typeRadios = document.querySelectorAll('input[name="metricType"]');
+      typeRadios.forEach((radio) => {
+        radio.checked = radio.value === metric.type;
+        radio.disabled = false;
+      });
+
+      const candidates = state.metrics.filter((m) => m.id !== metric.id);
+      leftMetric.innerHTML = "";
+      rightMetric.innerHTML = "";
+      candidates.forEach((candidate) => {
+        const leftOpt = document.createElement("option");
+        leftOpt.value = candidate.id;
+        leftOpt.textContent = candidate.name;
+        leftMetric.appendChild(leftOpt);
+
+        const rightOpt = document.createElement("option");
+        rightOpt.value = candidate.id;
+        rightOpt.textContent = candidate.name;
+        rightMetric.appendChild(rightOpt);
+      });
+
+      if (metric.leftId && candidates.some((c) => c.id === metric.leftId)) {
+        leftMetric.value = metric.leftId;
+      }
+      if (metric.rightId && candidates.some((c) => c.id === metric.rightId)) {
+        rightMetric.value = metric.rightId;
+      }
+      if (candidates.length > 0 && !leftMetric.value) leftMetric.value = candidates[0].id;
+      if (candidates.length > 1 && !rightMetric.value) rightMetric.value = candidates[1].id;
+      if (candidates.length === 1) rightMetric.value = candidates[0].id;
+
+      const isLocked = metric.locked === true;
+      const isUnlocked = ui.metricLockOverride[metric.id] === true;
+      const canEdit = !isLocked || isUnlocked;
+
+      nameInput.disabled = !canEdit;
+      scaleSelect.disabled = !canEdit;
+      saveButton.disabled = !canEdit;
+      calcConfig.classList.toggle("hidden", metric.type !== "calculated" || !canEdit);
+
+      if (isLocked && !isUnlocked) {
+        calcConfig.classList.add("hidden");
+      } else if (metric.type === "calculated") {
+        calcConfig.classList.remove("hidden");
+      }
+
+      lockBadge.style.display = isLocked && !isUnlocked ? "inline-block" : "none";
+      unlockControl.style.display = isLocked ? "flex" : "none";
+      unlockCheckbox.checked = isUnlocked;
+      lockLabel.textContent = isUnlocked ? "Keep locked after save" : "Unlock to edit";
+
+      byId("metricNotice").textContent = "";
+    }
+
+    function matrixEditorForMetric(metric, evalCache) {
+      const node = document.createElement("div");
+      node.className = "node";
+
+      const title = document.createElement("h4");
+      title.textContent = metric.name;
+      node.appendChild(title);
+
+      const childText = document.createElement("small");
+      childText.textContent = getMetricLabel(metric.leftId) + " x " + getMetricLabel(metric.rightId);
+      node.appendChild(childText);
+
+      const leftMetric = getMetric(metric.leftId);
+      const rightMetric = getMetric(metric.rightId);
+      if (!leftMetric || !rightMetric) {
+        return node;
+      }
+
+      const leftScale = getScale(leftMetric.scaleId).values;
+      const rightScale = getScale(rightMetric.scaleId).values;
+      const outputScale = getScale(metric.scaleId).values;
+      resizeMatrix(metric);
+
+      const table = document.createElement("table");
+      table.className = "matrix";
+
+      const thead = document.createElement("thead");
+      const hrow = document.createElement("tr");
+      const corner = document.createElement("th");
+      corner.textContent = "-";
+      hrow.appendChild(corner);
+      rightScale.forEach((value) => {
+        const th = document.createElement("th");
+        th.title = value.label;
+        th.textContent = value.id;
+        hrow.appendChild(th);
+      });
+      thead.appendChild(hrow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      leftScale.forEach((leftValue, rowIndex) => {
+        const tr = document.createElement("tr");
+        const rowHead = document.createElement("th");
+        rowHead.title = leftValue.label;
+        rowHead.textContent = leftValue.id;
+        tr.appendChild(rowHead);
+
+        rightScale.forEach((_, colIndex) => {
+          const td = document.createElement("td");
+          const select = document.createElement("select");
+          const empty = document.createElement("option");
+          empty.value = "";
+          empty.textContent = "";
+          select.appendChild(empty);
+          outputScale.forEach((outValue) => {
+            const opt = document.createElement("option");
+            opt.value = outValue.id;
+            opt.textContent = outValue.id;
+            opt.title = outValue.label;
+            select.appendChild(opt);
+          });
+          select.value = metric.matrix[rowIndex] && metric.matrix[rowIndex][colIndex] !== null && metric.matrix[rowIndex][colIndex] !== undefined
+            ? metric.matrix[rowIndex][colIndex]
+            : "";
+
+          const applyCellColor = (valueId) => {
+            const color = matrixCellColor(outputScale, valueId);
+            td.style.background = color;
+            select.style.background = color;
+          };
+
+          applyCellColor(select.value);
+
+          select.addEventListener("change", () => {
+            const previous = metric.matrix[rowIndex][colIndex];
+            metric.matrix[rowIndex][colIndex] = select.value;
+            applyCellColor(select.value);
+            appendMatrixChange(
+              metric.id,
+              "Cell (" + (rowIndex + 1) + "," + (colIndex + 1) + ") " + previous + " -> " + select.value,
+              { row: rowIndex + 1, col: colIndex + 1, oldValue: previous, newValue: select.value }
+            );
+            log("Matrix updated for " + metric.name + " at (" + (rowIndex + 1) + "," + (colIndex + 1) + ")");
+            renderDefinitionGraph();
+          });
+          td.appendChild(select);
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      node.appendChild(table);
+
+      const result = document.createElement("div");
+      result.className = "value-tag";
+      const evalResult = evalCache[metric.id];
+      result.textContent = "Value: " + (evalResult ? evalResult.label : "N/A");
+      node.appendChild(result);
+
+      return node;
+    }
+
+    function primaryInputNode(metric, evalCache) {
+      const node = document.createElement("div");
+      node.className = "node";
+
+      const title = document.createElement("h4");
+      title.textContent = metric.name;
+      node.appendChild(title);
+
+      const info = document.createElement("small");
+      info.textContent = "Primary metric";
+      node.appendChild(info);
+
+      const scale = getScale(metric.scaleId);
+      const select = document.createElement("select");
+      scale.values.forEach((value) => {
+        const opt = document.createElement("option");
+        opt.value = value.id;
+        opt.textContent = value.label;
+        select.appendChild(opt);
+      });
+      select.value = ui.metricInputs[metric.id];
+      select.addEventListener("change", () => {
+        ui.metricInputs[metric.id] = select.value;
+        renderDefinitionGraph();
+      });
+      node.appendChild(select);
+
+      const tag = document.createElement("div");
+      tag.className = "value-tag";
+      tag.textContent = "Value: " + (evalCache[metric.id] ? evalCache[metric.id].label : "N/A");
+      node.appendChild(tag);
+
+      return node;
+    }
+
+    function renderDefinitionGraph() {
+      ensureMetricInputs();
+      ensureSelectedMetric();
+      const metric = getMetric(state.selectedMetricId);
+      const host = byId("definitionGraph");
+      host.innerHTML = "";
+      if (!metric) {
+        host.textContent = "No metric selected.";
+        renderMatrixHistoryPanel();
+        return;
+      }
+
+      const cache = {};
+      evalMetric(metric.id, ui.metricInputs, cache);
+
+      if (metric.type === "primary") {
+        const layerWrap = document.createElement("div");
+        layerWrap.className = "layers";
+        const layer = document.createElement("div");
+        layer.className = "layer";
+        const title = document.createElement("div");
+        title.className = "layer-title";
+        title.textContent = "Primary Input";
+        layer.appendChild(title);
+        layer.appendChild(primaryInputNode(metric, cache));
+        layerWrap.appendChild(layer);
+        host.appendChild(layerWrap);
+        renderMatrixHistoryPanel();
+        return;
+      }
+
+      const depthMap = getDepthMap(metric.id);
+      const byDepth = new Map();
+      depthMap.forEach((depth, id) => {
+        const invDepth = Math.max(...depthMap.values()) - depth;
+        if (!byDepth.has(invDepth)) byDepth.set(invDepth, []);
+        byDepth.get(invDepth).push(id);
+      });
+
+      const layerWrap = document.createElement("div");
+      layerWrap.className = "layers";
+      const sortedDepths = Array.from(byDepth.keys()).sort((a, b) => a - b);
+      sortedDepths.forEach((depth, idx) => {
+        const layer = document.createElement("div");
+        layer.className = "layer";
+        const title = document.createElement("div");
+        title.className = "layer-title";
+        const name = depth === 0 ? "Primary Inputs" : depth === sortedDepths.length - 1 ? "Selected Metric" : "Intermediate";
+        title.textContent = "Level " + (idx + 1) + " - " + name;
+        layer.appendChild(title);
+
+        byDepth.get(depth).forEach((metricId) => {
+          const m = getMetric(metricId);
+          if (!m) return;
+          if (m.type === "primary") {
+            layer.appendChild(primaryInputNode(m, cache));
+          } else {
+            layer.appendChild(matrixEditorForMetric(m, cache));
+          }
+        });
+
+        layerWrap.appendChild(layer);
+      });
+
+      host.appendChild(layerWrap);
+      renderMatrixHistoryPanel();
+    }
+
+    function saveMetricDefinition() {
+      const metric = getMetric(state.selectedMetricId);
+      if (!metric) return;
+      if (metric.locked && !ui.metricLockOverride[metric.id]) {
+        byId("metricNotice").textContent = "Metric is locked. Unlock to edit.";
+        byId("metricNotice").style.color = "var(--danger)";
+        return;
+      }
+
+      const name = byId("metricName").value.trim();
+      const scaleId = byId("metricScale").value;
+      const type = document.querySelector('input[name="metricType"]:checked').value;
+      const leftId = byId("leftMetric").value;
+      const rightId = byId("rightMetric").value;
+      const notice = byId("metricNotice");
+      const oldType = metric.type;
+      const oldScaleId = metric.scaleId;
+      const oldLeftId = metric.leftId;
+      const oldRightId = metric.rightId;
+      const oldLocked = metric.locked;
+
+      metric.name = name || metric.name;
+      metric.scaleId = scaleId;
+      metric.type = type;
+
+      const lockCheckbox = byId("metricUnlockCheckbox");
+      const isUnlocked = ui.metricLockOverride[metric.id] === true;
+      if (isUnlocked && metric.locked) {
+        if (lockCheckbox.checked) {
+          metric.locked = true;
+        } else {
+          metric.locked = false;
+        }
+        ui.metricLockOverride[metric.id] = false;
+      }
+
+      if (type === "calculated") {
+        if (!leftId || !rightId) {
+          notice.textContent = "Select both child metrics.";
+          notice.style.color = "var(--danger)";
+          return;
+        }
+        if (wouldCreateCycle(metric.id, leftId, rightId)) {
+          notice.textContent = "Cycle detected. Choose a non-cyclic dependency pair.";
+          notice.style.color = "var(--danger)";
+          return;
+        }
+        metric.leftId = leftId;
+        metric.rightId = rightId;
+        resizeMatrix(metric);
+      } else {
+        delete metric.leftId;
+        delete metric.rightId;
+        delete metric.matrix;
+      }
+
+      ensureMetricInputs();
+      if (metric.type === "calculated") {
+        const changedStructure = oldType !== "calculated"
+          || oldScaleId !== metric.scaleId
+          || oldLeftId !== metric.leftId
+          || oldRightId !== metric.rightId
+          || oldLocked !== metric.locked;
+        if (changedStructure) {
+          createMatrixSnapshot(metric.id, "definition-change");
+          const reason = oldScaleId !== metric.scaleId ? "scale-change" : "definition-change";
+          appendMatrixChange(metric.id, "Definition changed for matrix dependencies or scale.", { reason });
+        }
+      }
+      renderMetricCatalog();
+      renderMetricEditor();
+      renderDefinitionGraph();
+      renderSimulationControls();
+      notice.textContent = "Metric definition saved.";
+      notice.style.color = "var(--ok)";
+      log("Metric saved: " + metric.name + " [" + metric.type + "]");
+    }
+
+    function createMetric() {
+      const raw = prompt("New metric name:", "New Metric");
+      if (raw === null) return;
+      const name = raw.trim() || "New Metric";
+      const base = sanitizeId(name) || "metric";
+      let id = base;
+      let i = 1;
+      while (getMetric(id)) {
+        id = base + "-" + i;
+        i += 1;
+      }
+
+      const metric = {
+        id,
+        name,
+        scaleId: state.scales[0]?.id || "decision5",
+        type: "primary"
+      };
+
+      state.metrics.push(metric);
+      state.selectedMetricId = metric.id;
+      ensureMetricInputs();
+      renderMetricCatalog();
+      renderMetricEditor();
+      renderDefinitionGraph();
+      renderSimulationControls();
+      renderCalculationTab();
+      log("Metric created: " + metric.name);
+    }
+
+    function deleteMetric() {
+      const metric = getMetric(state.selectedMetricId);
+      if (!metric) return;
+      const usedBy = state.metrics.filter((m) => isDerivedMetric(m) && (m.leftId === metric.id || m.rightId === metric.id));
+      if (usedBy.length) {
+        alert("Cannot delete metric. It is used by: " + usedBy.map((m) => m.name).join(", "));
+        return;
+      }
+      if (!confirm("Delete metric \"" + metric.name + "\"?")) return;
+
+      state.metrics = state.metrics.filter((m) => m.id !== metric.id);
+      delete ui.metricInputs[metric.id];
+      state.selectedMetricId = state.metrics[0]?.id || "";
+      renderMetricCatalog();
+      renderMetricEditor();
+      renderDefinitionGraph();
+      renderSimulationControls();
+      renderCalculationTab();
+      log("Metric deleted: " + metric.name);
+    }
+
+    function showMetricInfo() {
+      const metric = getMetric(state.selectedMetricId);
+      if (!metric) return;
+      const scale = getScale(metric.scaleId);
+      const summary = [
+        "Metric: " + metric.name,
+        "ID: " + metric.id,
+        "Type: " + metric.type,
+      ];
+
+      if (metric.type === "primary") {
+        summary.push("Scale: " + scale.name + " (" + scale.id + ")");
+      }
+
+      if (metric.type === "calculated") {
+        summary.push("Child A: " + getMetricLabel(metric.leftId));
+        summary.push("Child B: " + getMetricLabel(metric.rightId));
+        summary.push("Matrix size: " + (metric.matrix?.length || 0) + " x " + (metric.matrix?.[0]?.length || 0));
+      }
+
+      alert(summary.join("\n"));
+    }
+
+    function renderSimulationControls() {
+      ensureSelectedMetric();
+      const metric = getMetric(state.selectedMetricId);
+      const label = byId("simSelectedMetricLabel");
+      if (label) {
+        if (!metric) {
+          label.textContent = "No metric selected.";
+        } else if (!isDerivedMetric(metric)) {
+          label.textContent = "Selected metric: " + metric.name + " [primary]. Simulation is available for derived metrics only.";
+        } else {
+          label.textContent = "Selected derived metric: " + metric.name;
+        }
+      }
+      drawDependencyMap();
+    }
+
+    function getCalculationColumns(targetId) {
+      const target = getMetric(targetId);
+      if (!target || !isDerivedMetric(target)) {
+        return { primaries: [], calculated: [], columns: [] };
+      }
+
+      const primaries = getTopPrimaryMetrics(target.id);
+      const calculated = getReachableCalculated(target.id);
+      const columns = [
+        ...primaries.map((m) => ({ id: m.id, label: m.name, scaleId: m.scaleId, isPrimary: true })),
+        ...calculated.map((id) => ({ id, label: getMetricLabel(id), scaleId: getMetric(id)?.scaleId, isPrimary: false }))
+      ];
+      return { primaries, calculated, columns };
+    }
+
+    function resolveScaleValueId(scale, rawValue) {
+      const raw = String(rawValue || "").trim();
+      if (!raw || !scale || !Array.isArray(scale.values)) return "";
+      const byId = scale.values.find((v) => v.id === raw);
+      if (byId) return byId.id;
+      const lowered = raw.toLowerCase();
+      const byLabel = scale.values.find((v) => String(v.label || "").trim().toLowerCase() === lowered);
+      return byLabel ? byLabel.id : "";
+    }
+
+    const CALC_BASE_ROWS = 12;
+
+    function createEmptyCalculationRow(primaryIds, calculatedIds) {
+      const row = {};
+      primaryIds.forEach((id) => {
+        row[id] = "";
+        row[id + "__id"] = "";
+      });
+      calculatedIds.forEach((id) => {
+        row[id] = "Not set";
+        row[id + "__id"] = "";
+      });
+      return row;
+    }
+
+    function ensureMinimumCalculationRows(minRows = CALC_BASE_ROWS) {
+      if (!ui.calcColumns.length) return;
+      while (ui.calcRows.length < minRows) {
+        ui.calcRows.push(recalculateCalculationRow(createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds)));
+      }
+    }
+
+    function refreshCalculationRowDisplay(rowIndex) {
+      const table = byId("calculationTable");
+      if (!table) return;
+      const tbody = table.querySelector("tbody");
+      if (!tbody) return;
+      const tr = tbody.children[rowIndex];
+      if (!tr) return;
+      const row = ui.calcRows[rowIndex];
+      if (!row) return;
+
+      let cellIndex = 1;
+      ui.calcColumns.forEach((col) => {
+        const td = tr.children[cellIndex];
+        if (!td) {
+          cellIndex += 1;
+          return;
+        }
+        if (!col.isPrimary) {
+          td.textContent = row[col.id] || "Not set";
+          const valueId = row[col.id + "__id"];
+          const scale = col.scaleId ? getScale(col.scaleId) : null;
+          td.style.background = scale && scale.values.length ? matrixCellColor(scale.values, valueId) : "";
+        }
+        cellIndex += 1;
+      });
+    }
+
+    function recalculateCalculationRow(row) {
+      if (!ui.calcTargetId) return row;
+
+      const inputs = {};
+      ui.calcPrimaryIds.forEach((primaryId) => {
+        const metric = getMetric(primaryId);
+        const scale = metric ? getScale(metric.scaleId) : null;
+        const valueId = resolveScaleValueId(scale, row[primaryId]);
+        inputs[primaryId] = valueId;
+        row[primaryId + "__id"] = valueId;
+        row[primaryId] = valueId || String(row[primaryId] || "").trim();
+      });
+
+      const cache = {};
+      evalMetric(ui.calcTargetId, inputs, cache);
+      ui.calcCalculatedIds.forEach((id) => {
+        row[id] = cache[id]?.label || "Not set";
+        row[id + "__id"] = cache[id]?.valueId || "";
+      });
+      return row;
+    }
+
+    function ensureCalculationRowsForTarget() {
+      const targetId = state.selectedMetricId;
+      const ctx = getCalculationColumns(targetId);
+
+      ui.calcTargetId = targetId;
+      ui.calcColumns = ctx.columns;
+      ui.calcPrimaryIds = ctx.primaries.map((m) => m.id);
+      ui.calcCalculatedIds = ctx.calculated;
+
+      if (!ctx.columns.length) {
+        ui.calcRows = [];
+        return;
+      }
+
+      if (!ui.calcRows.length) {
+        ui.calcRows = [createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds)];
+      }
+
+      ui.calcRows = ui.calcRows.map((row) => {
+        const normalized = createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds);
+        ui.calcPrimaryIds.forEach((id) => {
+          normalized[id] = row[id] || "";
+        });
+        return recalculateCalculationRow(normalized);
+      });
+
+      ensureMinimumCalculationRows();
+    }
+
+    function renderCalculationTable() {
+      const table = byId("calculationTable");
+      if (!table) return;
+      table.innerHTML = "";
+
+      if (!ui.calcColumns.length) {
+        table.innerHTML = "<tr><td>Select a calculated metric to use Calculation.</td></tr>";
+        return;
+      }
+
+      const thead = document.createElement("thead");
+      const hrow = document.createElement("tr");
+      const indexHead = document.createElement("th");
+      indexHead.textContent = "#";
+      indexHead.className = "calc-row-index";
+      hrow.appendChild(indexHead);
+      ui.calcColumns.forEach((col) => {
+        const th = document.createElement("th");
+        th.textContent = col.label;
+        hrow.appendChild(th);
+      });
+      thead.appendChild(hrow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      ui.calcRows.forEach((row, rowIndex) => {
+        const tr = document.createElement("tr");
+        const rowIndexCell = document.createElement("td");
+        rowIndexCell.className = "calc-row-index";
+        rowIndexCell.textContent = String(rowIndex + 1);
+        tr.appendChild(rowIndexCell);
+        ui.calcColumns.forEach((col) => {
+          const td = document.createElement("td");
+          if (col.isPrimary) {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "calc-primary-input";
+            input.value = row[col.id] || "";
+            input.dataset.rowIndex = String(rowIndex);
+            input.dataset.colId = col.id;
+            input.placeholder = "id or label";
+            td.appendChild(input);
+          } else {
+            td.textContent = row[col.id] || "Not set";
+            const valueId = row[col.id + "__id"];
+            const scale = col.scaleId ? getScale(col.scaleId) : null;
+            if (scale && scale.values.length) {
+              td.style.background = matrixCellColor(scale.values, valueId);
+            }
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+    }
+
+    function renderCalculationTab() {
+      ensureCalculationRowsForTarget();
+      const metric = getMetric(state.selectedMetricId);
+      const label = byId("calcSelectedMetricLabel");
+      if (label) {
+        if (!metric) {
+          label.textContent = "No metric selected.";
+        } else if (!isDerivedMetric(metric)) {
+          label.textContent = "Selected metric: " + metric.name + " [primary]. Calculation is available for derived metrics only.";
+        } else {
+          label.textContent = "Selected derived metric: " + metric.name + " | Primary inputs: " + ui.calcPrimaryIds.length;
+        }
+      }
+      renderCalculationTable();
+    }
+
+    function updateCalculationPrimaryCell(rowIndex, colId, rawValue) {
+      if (rowIndex < 0 || rowIndex >= ui.calcRows.length) return;
+      ui.calcRows[rowIndex][colId] = String(rawValue || "").trim();
+      recalculateCalculationRow(ui.calcRows[rowIndex]);
+      refreshCalculationRowDisplay(rowIndex);
+    }
+
+    function addCalculationRow() {
+      if (!ui.calcColumns.length) {
+        alert("Select a calculated metric to use Calculation.");
+        return;
+      }
+      const row = createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds);
+      ui.calcRows.push(recalculateCalculationRow(row));
+      renderCalculationTable();
+
+      const nextRowIndex = ui.calcRows.length - 1;
+      const firstPrimaryId = ui.calcPrimaryIds[0];
+      if (!firstPrimaryId) return;
+      const nextInput = byId("calculationTable").querySelector('input.calc-primary-input[data-row-index="' + nextRowIndex + '"][data-col-id="' + firstPrimaryId + '"]');
+      if (nextInput) nextInput.focus();
+    }
+
+    function clearCalculationRows() {
+      if (!ui.calcColumns.length) {
+        alert("Select a calculated metric to use Calculation.");
+        return;
+      }
+      ui.calcRows = [recalculateCalculationRow(createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds))];
+      ensureMinimumCalculationRows();
+      renderCalculationTable();
+    }
+
+    function parseDelimitedLine(line, delimiter) {
+      if (delimiter !== ",") return line.split(delimiter).map((s) => s.trim());
+      const out = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i += 1;
+          } else {
+            inQuotes = !inQuotes;
+          }
+          continue;
+        }
+        if (ch === "," && !inQuotes) {
+          out.push(current.trim());
+          current = "";
+          continue;
+        }
+        current += ch;
+      }
+      out.push(current.trim());
+      return out;
+    }
+
+    function parseDelimitedRows(text) {
+      const normalized = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+      if (!normalized) return { rows: [] };
+      const firstLine = normalized.split("\n")[0] || "";
+      const delimiter = firstLine.includes("\t") ? "\t" : ",";
+      const rows = normalized
+        .split("\n")
+        .map((line) => parseDelimitedLine(line, delimiter))
+        .filter((cells) => cells.some((cell) => String(cell || "").trim() !== ""));
+      return { rows };
+    }
+
+    function applyPrimaryMatrixToCalculation(startRowIndex, startPrimaryColIndex, matrix) {
+      if (!matrix.length) return;
+      const requiredRows = startRowIndex + matrix.length;
+      while (ui.calcRows.length < requiredRows) {
+        ui.calcRows.push(createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds));
+      }
+
+      matrix.forEach((cells, rOffset) => {
+        const rowIndex = startRowIndex + rOffset;
+        const row = ui.calcRows[rowIndex];
+        cells.forEach((value, cOffset) => {
+          const primaryId = ui.calcPrimaryIds[startPrimaryColIndex + cOffset];
+          if (!primaryId) return;
+          row[primaryId] = String(value || "").trim();
+        });
+        recalculateCalculationRow(row);
+      });
+
+      renderCalculationTable();
+    }
+
+    function importCalculationCsv(content) {
+      if (!ui.calcColumns.length) {
+        alert("Select a calculated metric first.");
+        return;
+      }
+
+      const parsed = parseDelimitedRows(content);
+      if (!parsed.rows.length) {
+        alert("CSV is empty.");
+        return;
+      }
+
+      const first = parsed.rows[0].map((c) => String(c || "").trim().toLowerCase());
+      const primaryNameMap = new Map();
+      ui.calcPrimaryIds.forEach((id) => {
+        const metric = getMetric(id);
+        if (!metric) return;
+        primaryNameMap.set(metric.name.trim().toLowerCase(), id);
+        primaryNameMap.set(metric.id.trim().toLowerCase(), id);
+      });
+
+      const hasHeader = first.some((cell) => primaryNameMap.has(cell));
+      const dataRows = hasHeader ? parsed.rows.slice(1) : parsed.rows;
+
+      const importedRows = dataRows.map((cells) => {
+        const row = createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds);
+        if (hasHeader) {
+          first.forEach((headerCell, idx) => {
+            const primaryId = primaryNameMap.get(headerCell);
+            if (!primaryId) return;
+            row[primaryId] = String(cells[idx] || "").trim();
+          });
+        } else {
+          ui.calcPrimaryIds.forEach((primaryId, idx) => {
+            row[primaryId] = String(cells[idx] || "").trim();
+          });
+        }
+        return recalculateCalculationRow(row);
+      });
+
+      ui.calcRows = importedRows.length
+        ? importedRows
+        : [recalculateCalculationRow(createEmptyCalculationRow(ui.calcPrimaryIds, ui.calcCalculatedIds))];
+
+      renderCalculationTable();
+      log("Calculation CSV imported with " + ui.calcRows.length + " rows.");
+    }
+
+    function exportCalculationCsv() {
+      if (!ui.calcRows.length || !ui.calcColumns.length) {
+        alert("No calculation data to export.");
+        return;
+      }
+
+      const header = ui.calcColumns.map((col) => '"' + col.label.replaceAll('"', '""') + '"').join(",");
+      const lines = ui.calcRows.map((row) => {
+        return ui.calcColumns
+          .map((col) => '"' + String(row[col.id] || "").replaceAll('"', '""') + '"')
+          .join(",");
+      });
+
+      const csv = [header, ...lines].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "metric-calculation-export.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      log("Calculation table exported as CSV for Excel.");
+    }
+
+    function cartesianProduct(items) {
+      return items.reduce((acc, values) => {
+        const next = [];
+        acc.forEach((prefix) => {
+          values.forEach((value) => next.push(prefix.concat([value])));
+        });
+        return next;
+      }, [[]]);
+    }
+
+    function runSimulation() {
+      ensureMetricInputs();
+      const targetId = state.selectedMetricId;
+      const target = getMetric(targetId);
+      if (!target || !isDerivedMetric(target)) {
+        alert("Please select a derived metric.");
+        return;
+      }
+
+      const primaries = getTopPrimaryMetrics(target.id);
+      const scales = primaries.map((metric) => getScale(metric.scaleId).values);
+      const combinations = cartesianProduct(scales);
+      const calculatedInPath = getReachableCalculated(target.id);
+
+      const rows = combinations.map((combination) => {
+        const inputs = {};
+        combination.forEach((value, idx) => {
+          inputs[primaries[idx].id] = value.id;
+        });
+
+        const cache = {};
+        evalMetric(target.id, inputs, cache);
+        const row = {};
+
+        primaries.forEach((primary) => {
+          row[primary.id] = cache[primary.id].label;
+          row[primary.id + "__id"] = cache[primary.id].valueId;
+        });
+
+        calculatedInPath.forEach((id) => {
+          row[id] = cache[id].label;
+          row[id + "__id"] = cache[id].valueId;
+        });
+
+        return row;
+      });
+
+      const columns = [
+        ...primaries.map((m) => ({ id: m.id, label: m.name, scaleId: m.scaleId })),
+        ...calculatedInPath.map((id) => ({ id, label: getMetricLabel(id), scaleId: getMetric(id)?.scaleId }))
+      ];
+
+      ui.simRows = rows;
+      ui.simColumns = columns;
+
+      renderSimulationTable(rows, columns);
+      renderStats(rows, columns, target.id);
+
+      byId("simSummary").textContent = "Combinations: " + rows.length + " | Primary metrics: " + primaries.length + " | Calculated path nodes: " + calculatedInPath.length;
+      log("Simulation completed for " + target.name + " with " + rows.length + " combinations.");
+    }
+
+    function renderSimulationTable(rows, columns) {
+      const table = byId("simulationTable");
+      table.innerHTML = "";
+
+      if (!rows.length) {
+        table.innerHTML = "<tr><td>No simulation rows. Click Run simulation.</td></tr>";
+        return;
+      }
+
+      const thead = document.createElement("thead");
+      const hrow = document.createElement("tr");
+      columns.forEach((col) => {
+        const th = document.createElement("th");
+        th.textContent = col.label;
+        hrow.appendChild(th);
+      });
+      thead.appendChild(hrow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        columns.forEach((col) => {
+          const td = document.createElement("td");
+          td.textContent = row[col.id];
+          const valueId = row[col.id + "__id"];
+          const scale = col.scaleId ? getScale(col.scaleId) : null;
+          if (scale && scale.values.length && valueId !== undefined) {
+            td.style.background = matrixCellColor(scale.values, valueId);
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+    }
+
+    function frequencyMap(values) {
+      const map = new Map();
+      values.forEach((v) => map.set(v, (map.get(v) || 0) + 1));
+      return map;
+    }
+
+    function renderStats(rows, columns, targetId) {
+      const host = byId("statsContainer");
+      host.innerHTML = "";
+      if (!rows.length) {
+        host.textContent = "Run simulation to see statistics.";
+        drawDistribution([]);
+        return;
+      }
+
+      columns.forEach((col) => {
+        const values = rows.map((r) => r[col.id]);
+        const freq = frequencyMap(values);
+        const block = document.createElement("div");
+        block.className = "freq-line";
+
+        const parts = [];
+        Array.from(freq.entries()).forEach(([value, count]) => {
+          const pct = ((count / rows.length) * 100).toFixed(1);
+          parts.push(value + ": " + count + " (" + pct + "%)");
+        });
+
+        const entropy = (() => {
+          let sum = 0;
+          freq.forEach((count) => {
+            const p = count / rows.length;
+            sum += -p * Math.log2(p);
+          });
+          return sum.toFixed(2);
+        })();
+
+        block.textContent = col.label + " -> " + parts.join(" | ") + " | spread entropy: " + entropy;
+        host.appendChild(block);
+      });
+
+      const targetValues = rows.map((r) => r[targetId]);
+      drawDistribution(targetValues);
+    }
+
+    function drawDistribution(values) {
+      const canvas = byId("distributionCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      if (!values.length) {
+        ctx.fillStyle = "#55706c";
+        ctx.font = "13px IBM Plex Sans";
+        ctx.fillText("No data", 12, 20);
+        return;
+      }
+
+      const freq = frequencyMap(values);
+      const rawKeys = Array.from(freq.keys());
+
+      // Sort keys by the target metric's scale value order; "Not set" / unknown last
+      const targetMetric = getMetric(state.selectedMetricId);
+      const targetScale = targetMetric && targetMetric.metricScale
+        ? (state.scales.find(s => s.id === targetMetric.metricScale) || {}).values || []
+        : [];
+      const scaleOrder = targetScale.map(v => v.id);
+      const keys = [...rawKeys].sort((a, b) => {
+        const ai = scaleOrder.indexOf(a);
+        const bi = scaleOrder.indexOf(b);
+        if (ai === -1 && bi === -1) return 0;
+        if (ai === -1) return 1;
+        if (bi === -1) return -1;
+        return ai - bi;
+      });
+
+      const max = Math.max(...Array.from(freq.values()));
+      const pad = { left: 38, right: 18, top: 18, bottom: 34 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+      const bw = Math.max(40, plotW / keys.length - 12);
+
+      keys.forEach((key, idx) => {
+        const count = freq.get(key);
+        const x = pad.left + idx * (plotW / keys.length) + 6;
+        const barH = (count / max) * plotH;
+        const y = pad.top + (plotH - barH);
+
+        ctx.fillStyle = "#4a8b79";
+        ctx.fillRect(x, y, bw, barH);
+
+        ctx.fillStyle = "#1f4448";
+        ctx.font = "12px IBM Plex Sans";
+        ctx.fillText(String(count), x + 6, y - 4);
+        ctx.fillText(key, x + 6, h - 12);
+      });
+
+      ctx.strokeStyle = "#b6cbc4";
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + plotH);
+      ctx.lineTo(pad.left + plotW, pad.top + plotH);
+      ctx.stroke();
+    }
+
+    function drawDependencyMap() {
+      const targetId = state.selectedMetricId;
+      const target = getMetric(targetId);
+      const canvas = byId("dependencyCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, w, h);
+
+      if (!target) {
+        ctx.fillStyle = "#607775";
+        ctx.font = "13px IBM Plex Sans";
+        ctx.fillText("Select calculated metric for dependency visual", 12, 24);
+        return;
+      }
+
+      const depthMap = getDepthMap(target.id);
+      const layers = new Map();
+      depthMap.forEach((depth, id) => {
+        const inverse = Math.max(...depthMap.values()) - depth;
+        if (!layers.has(inverse)) layers.set(inverse, []);
+        layers.get(inverse).push(id);
+      });
+
+      const maxLayer = Math.max(...Array.from(layers.keys()));
+      const positions = new Map();
+
+      for (let d = 0; d <= maxLayer; d += 1) {
+        const ids = layers.get(d) || [];
+        ids.forEach((id, idx) => {
+          const x = 60 + d * ((w - 120) / Math.max(1, maxLayer));
+          const y = 38 + idx * Math.min(56, (h - 70) / Math.max(1, ids.length));
+          positions.set(id, { x, y });
+        });
+      }
+
+      ctx.strokeStyle = "#9cb8b0";
+      ctx.lineWidth = 1.3;
+      positions.forEach((pos, id) => {
+        const metric = getMetric(id);
+        if (!metric || !isDerivedMetric(metric)) return;
+        [metric.leftId, metric.rightId].forEach((childId) => {
+          if (!positions.has(childId)) return;
+          const childPos = positions.get(childId);
+          ctx.beginPath();
+          ctx.moveTo(childPos.x + 70, childPos.y + 13);
+          ctx.lineTo(pos.x, pos.y + 13);
+          ctx.stroke();
+        });
+      });
+
+      positions.forEach((pos, id) => {
+        const metric = getMetric(id);
+        if (!metric) return;
+        ctx.fillStyle = metric.type === "primary" ? "#d5ece3" : "#f5dfb8";
+        ctx.strokeStyle = "#90afa9";
+        ctx.fillRect(pos.x, pos.y, 130, 28);
+        ctx.strokeRect(pos.x, pos.y, 130, 28);
+
+        ctx.fillStyle = "#22464e";
+        ctx.font = "12px IBM Plex Sans";
+        const label = metric.name.length > 20 ? metric.name.slice(0, 18) + ".." : metric.name;
+        ctx.fillText(label, pos.x + 6, pos.y + 18);
+      });
+    }
+
+    function exportJson() {
+      const payload = {
+        version: "1.0",
+        exportedAt: new Date().toISOString(),
+        scales: state.scales,
+        metrics: state.metrics
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "matrix-score-factory.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      log("JSON exported.");
+    }
+
+    function importJson(content) {
+      try {
+        const parsed = JSON.parse(content);
+        if (!Array.isArray(parsed.scales) || !Array.isArray(parsed.metrics)) {
+          throw new Error("Invalid schema. Expected scales[] and metrics[].");
+        }
+
+        const safeScales = parsed.scales.map((scale) => ({
+          id: String(scale.id),
+          name: String(scale.name),
+          values: Array.isArray(scale.values)
+            ? scale.values.map((v) => ({ id: String(v.id), label: String(v.label) }))
+            : []
+        })).filter((s) => s.id && s.values.length);
+
+        const safeMetrics = parsed.metrics.map((metric) => ({
+          id: String(metric.id),
+          name: String(metric.name),
+          scaleId: metric.scaleId ? String(metric.scaleId) : undefined,
+          type: metric.type === "calculated" ? "calculated" : "primary",
+          leftId: metric.leftId ? String(metric.leftId) : undefined,
+          rightId: metric.rightId ? String(metric.rightId) : undefined,
+          matrix: Array.isArray(metric.matrix) ? metric.matrix.map((r) => r.map((x) => String(x))) : undefined,
+          locked: metric.locked === true
+        })).filter((m) => m.id && m.name);
+
+        if (!safeScales.length || !safeMetrics.length) {
+          throw new Error("Import contains no valid scales or metrics.");
+        }
+
+        state.scales = safeScales;
+        state.metrics = safeMetrics;
+        state.selectedMetricId = state.metrics[0].id;
+
+        state.metrics.forEach((metric) => {
+          if (metric.type === "calculated") resizeMatrix(metric);
+        });
+
+        bootstrapMatrixVersioning();
+
+        ensureMetricInputs();
+        renderAll();
+        log("JSON imported successfully.");
+      } catch (error) {
+        alert("Import failed: " + error.message);
+      }
+    }
+
+    function exportSimulationCsv() {
+      if (!ui.simRows.length || !ui.simColumns.length) {
+        alert("Run simulation first.");
+        return;
+      }
+
+      const header = ui.simColumns.map((col) => '"' + col.label.replaceAll('"', '""') + '"').join(",");
+      const lines = ui.simRows.map((row) => {
+        return ui.simColumns
+          .map((col) => '"' + String(row[col.id] || "").replaceAll('"', '""') + '"')
+          .join(",");
+      });
+
+      const csv = [header, ...lines].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "metric-simulation-export.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      log("Simulation table exported as CSV for Excel.");
+    }
+
+    function setView(viewId) {
+      ui.activeView = viewId;
+      ["scales", "metrics"].forEach((id) => {
+        byId("view-" + id).classList.toggle("hidden", id !== viewId);
+      });
+
+      document.querySelectorAll(".menu-btn, .submenu-btn").forEach((btn) => {
+        const sameView = btn.dataset.view === viewId;
+        const sameTab = !btn.dataset.metricTab || btn.dataset.metricTab === ui.metricTab;
+        btn.classList.toggle("active", sameView && sameTab);
+      });
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".menu-btn, .submenu-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setView(btn.dataset.view);
+          if (btn.dataset.view === "metrics" && btn.dataset.metricTab) {
+            setMetricTab(btn.dataset.metricTab);
+            drawDependencyMap();
+          }
+        });
+      });
+
+      byId("metricTabDefinitionBtn").addEventListener("click", () => {
+        setMetricTab("definition");
+        setView("metrics");
+        renderMetricEditor();
+      });
+
+      byId("metricTabSimulationBtn").addEventListener("click", () => {
+        setMetricTab("simulation");
+        setView("metrics");
+        drawDependencyMap();
+      });
+
+      byId("metricTabCalculationBtn").addEventListener("click", () => {
+        setMetricTab("calculation");
+        setView("metrics");
+        renderCalculationTab();
+      });
+
+      byId("addScaleBtn").addEventListener("click", addNewScale);
+      byId("saveScaleBtn").addEventListener("click", saveCurrentScale);
+      byId("deleteScaleBtn").addEventListener("click", deleteCurrentScale);
+
+      byId("createMetricBtn").addEventListener("click", createMetric);
+      byId("deleteMetricBtn").addEventListener("click", deleteMetric);
+      byId("metricInfoBtn").addEventListener("click", showMetricInfo);
+      byId("saveMetricBtn").addEventListener("click", saveMetricDefinition);
+
+      byId("metricUnlockCheckbox").addEventListener("change", () => {
+        const metric = getMetric(state.selectedMetricId);
+        if (!metric) return;
+        ui.metricLockOverride[metric.id] = byId("metricUnlockCheckbox").checked;
+        renderMetricEditor();
+      });
+
+      byId("metricScale").addEventListener("change", () => {
+        const metric = getMetric(state.selectedMetricId);
+        if (!metric || metric.type !== "calculated") return;
+        resizeMatrix(metric);
+        createMatrixSnapshot(metric.id, "scale-change-ui");
+        appendMatrixChange(metric.id, "Scale changed; matrix resized with undefined cells for new scale values.", { reason: "scale-change" });
+        renderDefinitionGraph();
+      });
+
+      byId("leftMetric").addEventListener("change", () => {
+        const metric = getMetric(state.selectedMetricId);
+        if (!metric || metric.type !== "calculated") return;
+        resizeMatrix(metric);
+        createMatrixSnapshot(metric.id, "dependency-change-ui");
+        appendMatrixChange(metric.id, "Left dependency changed; matrix resized.", { reason: "dependency-change" });
+        renderDefinitionGraph();
+      });
+
+      byId("rightMetric").addEventListener("change", () => {
+        const metric = getMetric(state.selectedMetricId);
+        if (!metric || metric.type !== "calculated") return;
+        resizeMatrix(metric);
+        createMatrixSnapshot(metric.id, "dependency-change-ui");
+        appendMatrixChange(metric.id, "Right dependency changed; matrix resized.", { reason: "dependency-change" });
+        renderDefinitionGraph();
+      });
+
+      byId("exportJsonBtn").addEventListener("click", exportJson);
+      byId("importJsonBtn").addEventListener("click", () => byId("importJsonInput").click());
+      byId("importJsonInput").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => importJson(reader.result);
+        reader.readAsText(file);
+        event.target.value = "";
+      });
+
+      byId("runSimulationBtn").addEventListener("click", runSimulation);
+      byId("exportSimulationBtn").addEventListener("click", exportSimulationCsv);
+
+      byId("addCalculationRowBtn").addEventListener("click", addCalculationRow);
+      byId("clearCalculationRowsBtn").addEventListener("click", clearCalculationRows);
+      byId("exportCalculationBtn").addEventListener("click", exportCalculationCsv);
+      byId("importCalculationCsvBtn").addEventListener("click", () => byId("importCalculationCsvInput").click());
+      byId("importCalculationCsvInput").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => importCalculationCsv(reader.result);
+        reader.readAsText(file);
+        event.target.value = "";
+      });
+
+      byId("calculationTable").addEventListener("input", (event) => {
+        const input = event.target.closest(".calc-primary-input");
+        if (!input) return;
+        const rowIndex = Number(input.dataset.rowIndex);
+        const colId = input.dataset.colId;
+        if (!Number.isFinite(rowIndex) || !colId) return;
+        updateCalculationPrimaryCell(rowIndex, colId, input.value);
+      });
+
+      byId("calculationTable").addEventListener("paste", (event) => {
+        const input = event.target.closest(".calc-primary-input");
+        if (!input) return;
+
+        event.preventDefault();
+        const text = event.clipboardData ? event.clipboardData.getData("text") : "";
+        const parsed = parseDelimitedRows(text);
+        if (!parsed.rows.length) return;
+
+        const rowIndex = Number(input.dataset.rowIndex);
+        const colId = input.dataset.colId;
+        const primaryColIndex = ui.calcPrimaryIds.indexOf(colId);
+        if (!Number.isFinite(rowIndex) || primaryColIndex < 0) return;
+
+        applyPrimaryMatrixToCalculation(rowIndex, primaryColIndex, parsed.rows);
+      });
+
+      byId("createSnapshotBtn").addEventListener("click", () => {
+        const metric = getMetric(state.selectedMetricId);
+        if (!metric || metric.type !== "calculated") {
+          alert("Select a calculated metric to snapshot matrix versions.");
+          return;
+        }
+        createMatrixSnapshot(metric.id, "manual");
+        log("Matrix snapshot created for " + metric.name + ".");
+        renderMatrixHistoryPanel();
+      });
+
+      byId("restoreSnapshotBtn").addEventListener("click", () => {
+        const metric = getMetric(state.selectedMetricId);
+        if (!metric || metric.type !== "calculated") {
+          alert("Select a calculated metric to restore versions.");
+          return;
+        }
+        const snapshotId = byId("matrixVersionSelect").value;
+        if (!snapshotId) return;
+        const ok = restoreMatrixSnapshot(metric.id, snapshotId);
+        if (!ok) {
+          alert("Selected snapshot not found.");
+          return;
+        }
+        log("Snapshot restored for " + metric.name + ": " + snapshotId + ".");
+        renderDefinitionGraph();
+      });
+
+      byId("clearMatrixHistoryBtn").addEventListener("click", () => {
+        const metric = getMetric(state.selectedMetricId);
+        if (!metric || metric.type !== "calculated") {
+          alert("Select a calculated metric to clear history.");
+          return;
+        }
+        if (!confirm("Clear version and change history for \"" + metric.name + "\"?")) return;
+        state.matrixVersioning[metric.id] = { versions: [], changes: [] };
+        createMatrixSnapshot(metric.id, "history-reset");
+        log("Matrix history cleared for " + metric.name + ".");
+        renderMatrixHistoryPanel();
+      });
+    }
+
+    function renderAll() {
+      ensureMetricInputs();
+      renderScaleView();
+      renderMetricCatalog();
+      renderMetricEditor();
+      renderDefinitionGraph();
+      renderSimulationControls();
+      renderCalculationTab();
+      renderMatrixHistoryPanel();
+      setMetricTab(ui.metricTab);
+      ui.metricLockOverride = {};
+    }
+
+    function init() {
+      ensureMetricInputs();
+      bootstrapMatrixVersioning();
+      bindEvents();
+      renderAll();
+      setView("scales");
+      log("Matrix mockup initialized.");
+    }
+
+    init();
+  </script>
+</body>
+</html>

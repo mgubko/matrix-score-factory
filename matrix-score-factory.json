@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-04-24T00:00:00.000Z",
+  "scales": [
+    {
+      "id": "readiness3",
+      "name": "Readiness Level",
+      "values": [
+        { "id": "1", "label": "Low" },
+        { "id": "2", "label": "Medium" },
+        { "id": "3", "label": "High" }
+      ]
+    },
+    {
+      "id": "infrastructure3",
+      "name": "Infrastructure Readiness",
+      "values": [
+        { "id": "1", "label": "Low - Systems partial, network issues" },
+        { "id": "2", "label": "Medium - Core systems ready, some gaps" },
+        { "id": "3", "label": "High - All systems operational" }
+      ]
+    },
+    {
+      "id": "data3",
+      "name": "Data Readiness",
+      "values": [
+        { "id": "1", "label": "Low - Sources unclear, validation incomplete" },
+        { "id": "2", "label": "Medium - Most sources identified, partial validation" },
+        { "id": "3", "label": "High - All sources ready, fully validated" }
+      ]
+    },
+    {
+      "id": "expertise3",
+      "name": "Expertise Readiness",
+      "values": [
+        { "id": "1", "label": "Low - Key skills missing, new team" },
+        { "id": "2", "label": "Medium - Some experience, learning curve expected" },
+        { "id": "3", "label": "High - Deep expertise, prior success" }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure Readiness",
+      "scaleId": "infrastructure3",
+      "type": "primary"
+    },
+    {
+      "id": "data",
+      "name": "Data Readiness",
+      "scaleId": "data3",
+      "type": "primary"
+    },
+    {
+      "id": "expertise",
+      "name": "Expertise Readiness",
+      "scaleId": "expertise3",
+      "type": "primary"
+    },
+    {
+      "id": "technical-capability",
+      "name": "Technical Capability",
+      "scaleId": "readiness3",
+      "type": "calculated",
+      "leftId": "infrastructure",
+      "rightId": "data",
+      "matrix": [
+        ["1", "1", "2"],
+        ["1", "2", "2"],
+        ["2", "2", "3"]
+      ],
+      "locked": false
+    },
+    {
+      "id": "project-readiness",
+      "name": "Project Readiness",
+      "scaleId": "readiness3",
+      "type": "calculated",
+      "leftId": "technical-capability",
+      "rightId": "expertise",
+      "matrix": [
+        ["1", "1", "2"],
+        ["1", "2", "3"],
+        ["2", "3", "3"]
+      ],
+      "locked": false
+    }
+  ]
+}

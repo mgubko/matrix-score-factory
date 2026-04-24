@@ -1,0 +1,43 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Runtime
+node_modules/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# OS
+.DS_Store
+desktop.ini
+$RECYCLE.BIN/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*.orig
+*~
+
+# Browser cache
+.cache/
+*.cache
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# User preferences
+config.local.json
+user-prefs.json

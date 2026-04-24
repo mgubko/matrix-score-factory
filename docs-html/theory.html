@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Score Factory - Theory</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: #1c7a66; color: white; padding: 40px 0; margin-bottom: 40px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        nav {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #1c7a66;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background: #1c7a66;
+            color: white;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #1c7a66;
+            border-bottom: 3px solid #1c7a66;
+            padding-bottom: 10px;
+            margin: 30px 0 15px 0;
+        }
+        h3 { color: #34495e; margin: 20px 0 10px 0; }
+        h4 { color: #7f8c8d; margin: 15px 0 8px 0; font-size: 1em; font-weight: 600; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background: #1c7a66;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #1c7a66;
+        }
+        a {
+            color: #1c7a66;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+        a:hover { text-decoration: underline; }
+        .example-box {
+            background: #f0f7f5;
+            padding: 15px;
+            border-left: 4px solid #1c7a66;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        ul, ol { margin-left: 20px; margin: 10px 0; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📐 Theory</h1>
+        <p>Hierarchical Assessment and Pairwise Composition</p>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <a href="references.html">References</a>
+            <a href="theory.html" class="active">Theory</a>
+            <a href="user-guide.html">User Guide</a>
+            <a href="scoring-model.html">Scoring Model</a>
+            <a href="governance.html">Governance</a>
+            <a href="changelog.html">Changelog</a>
+        </nav>
+        
+        <section>
+            <h2>Overview</h2>
+            <p>Matrix Score Factory implements a <strong>hierarchical assessment mechanism</strong> where complex multi-dimensional evaluations are constructed from simple pairwise matrix compositions. This document explains the mathematical and conceptual foundations.</p>
+        </section>
+        
+        <section>
+            <h2>Problem Statement</h2>
+            <p>Organizations often need to assess complex objects using multiple dimensions:</p>
+            <ul>
+                <li>Project readiness (infrastructure, data, expertise, value, risk)</li>
+                <li>Quality criticality (severity, frequency, recovery)</li>
+                <li>Vendor qualification (cost, capability, reliability, support)</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>The challenge: How do we combine heterogeneous ordinal metrics (classes, categories) with cardinal metrics (numeric scores) into a single, explainable decision?</strong></p>
+            
+            <h4>Traditional Approaches (Problems):</h4>
+            <ul>
+                <li><strong>Hidden formulas</strong> with buried coefficients (opacity)</li>
+                <li><strong>Ad-hoc weightings</strong> that lack audit trail (inconsistency)</li>
+                <li><strong>Non-monotonic scales</strong> that prevent meaningful aggregation (brittleness)</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Solution: Hierarchical Matrix Convolution</h2>
+            <p>Instead, we use <strong>explicit pairwise composition</strong> — every aggregation is a visible lookup table (matrix) that combines two metrics into one.</p>
+            
+            <h3>Example: Three-Metric Hierarchy</h3>
+            <p>Suppose we assess a project using three dimensions:</p>
+            <ul>
+                <li><strong>Dimension A:</strong> Infrastructure Readiness (1–3 scale)</li>
+                <li><strong>Dimension B:</strong> Data Readiness (1–3 scale)</li>
+                <li><strong>Dimension C:</strong> Expertise Readiness (1–3 scale)</li>
+            </ul>
+            
+            <h4>Step 1: Compose A × B using Matrix M1 → I1</h4>
+            <table>
+                <tr><th></th><th>B=1</th><th>B=2</th><th>B=3</th></tr>
+                <tr><td><strong>A=1</strong></td><td>1</td><td>1</td><td>2</td></tr>
+                <tr><td><strong>A=2</strong></td><td>1</td><td>2</td><td>2</td></tr>
+                <tr><td><strong>A=3</strong></td><td>2</td><td>2</td><td>3</td></tr>
+            </table>
+            
+            <h4>Step 2: Compose I1 × C using Matrix M2 → Final</h4>
+            <table>
+                <tr><th></th><th>C=1</th><th>C=2</th><th>C=3</th></tr>
+                <tr><td><strong>I1=1</strong></td><td>1</td><td>1</td><td>2</td></tr>
+                <tr><td><strong>I1=2</strong></td><td>1</td><td>2</td><td>3</td></tr>
+                <tr><td><strong>I1=3</strong></td><td>2</td><td>3</td><td>3</td></tr>
+            </table>
+            
+            <p><strong>Result:</strong> Every output value (1, 2, or 3) can be traced back to the specific input pair and the matrix cell decision.</p>
+        </section>
+        
+        <section>
+            <h2>Mathematical Grounding</h2>
+            <p>This approach is inspired by the <strong>Kolmogorov-Arnold Representation Theorem</strong>, which states that multivariate continuous functions can be represented as superpositions (compositions) of continuous univariate functions. In enterprise practice, this principle manifests as:</p>
+            
+            <div class="example-box">
+                <strong>Policy-Implementable Representation:</strong> A tree of two-variable lookup matrices is a robust and explainable approximation framework for complex organizational decision logic.
+            </div>
+            
+            <h3>Core Properties</h3>
+            <ol>
+                <li><strong>Compositionality</strong> — Complex metrics are built from simpler metrics; complexity is visible and modular</li>
+                <li><strong>Transparency</strong> — Each aggregation step is a policy-visible matrix cell, not a hidden formula</li>
+                <li><strong>Determinism</strong> — Same input always produces same output; no randomness or hidden state</li>
+                <li><strong>Tractability</strong> — Easy to simulate all combinations; output distributions are auditable</li>
+                <li><strong>Scalability</strong> — Any number of dimensions can be composed hierarchically; each step remains interpretable</li>
+            </ol>
+        </section>
+        
+        <section>
+            <h2>Ordinal vs. Cardinal Semantics</h2>
+            <p>A critical distinction:</p>
+            <ul>
+                <li><strong>Ordinal scales (categories):</strong> 1 &lt; 2 &lt; 3 (ranking, but no meaningful distance)</li>
+                <li><strong>Cardinal scales (numeric):</strong> Distances between values are meaningful (1 to 2 ≠ 2 to 3 necessarily)</li>
+            </ul>
+            
+            <p style="margin-top: 15px;"><strong>Traditional Problem:</strong> Weighted formulas mix these freely:</p>
+            <pre>Score = 0.4 × Category + 0.6 × Frequency</pre>
+            
+            <p>This implicitly claims "category and frequency can be added together," which is mathematically questionable when one is ordinal and one is cardinal.</p>
+            
+            <p style="margin-top: 15px;"><strong>Our Approach:</strong> Maps both onto <strong>common ordinal scales first</strong>, then composes ordinally. If cardinal outputs are needed (e.g., 1–100 indices), those are derived <em>after</em> compositional aggregation, not before.</p>
+        </section>
+        
+        <section>
+            <h2>Multi-Metric Outputs</h2>
+            <p>From the same intermediate classes, we can derive <strong>multiple decision metrics in parallel</strong>:</p>
+            
+            <div class="example-box">
+                <strong>Example: Quality Assessment</strong><br><br>
+                <strong>Input classes:</strong> Severity (1–5), Frequency (1–5), Recovery (1–5)<br><br>
+                <strong>Intermediate:</strong> Criticality (via Severity × Frequency)<br><br>
+                <strong>Output metrics:</strong>
+                <ul>
+                    <li><strong>Priority</strong> (Criticality × Recovery) → decision class for immediate action</li>
+                    <li><strong>Escalation</strong> (Criticality alone) → threshold for management review</li>
+                    <li><strong>SLA</strong> (Severity alone) → service-level commitment class</li>
+                    <li><strong>Customer Impact</strong> (Severity + Recovery interaction) → external communication class</li>
+                </ul>
+                Each output is independent, yet all share the same input validation and intermediate calculations.
+            </div>
+        </section>
+        
+        <section>
+            <h2>Scale Sizing & Practice</h2>
+            <p><strong>Optimal scale size:</strong> 3–5 values per dimension</p>
+            <ul>
+                <li><strong>Too few (2 values):</strong> Binary choices lack granularity</li>
+                <li><strong>3–4 values:</strong> Goldilocks zone; easy to define, explain, and fill matrices; compatible with Gartner-style quadrants</li>
+                <li><strong>5+ values:</strong> More granular; increases matrix size and fills larger decision space; still manageable</li>
+                <li><strong>10+ values:</strong> Approaches continuous; loses simplicity and auditability benefits</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Further Reading</h2>
+            <ul>
+                <li><a href="references.html">References</a> — Academic foundations (Burkov, Goubko, et al.)</li>
+                <li><a href="scoring-model.html">Scoring Model</a> — Worked example with sample data</li>
+                <li><a href="governance.html">Governance</a> — Version control and policy audit practices</li>
+            </ul>
+            
+            <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;"><strong>Mathematical Grounding:</strong> Kolmogorov-Arnold Representation Theorem (adapted to discrete ordinal domains)<br>
+            <strong>Mechanism Design Foundation:</strong> Burkov et al., <em>Control Theory in Organizations</em> and <em>Mechanism Design & Management</em></p>
+        </section>
+        
+        <footer>
+            <p><strong>Matrix Score Factory</strong> — Theory Documentation<br>
+            Version 1.0 | Last Updated: April 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
